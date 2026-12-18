@@ -7,8 +7,6 @@
 [![License](https://img.shields.io/badge/License-MIT-eb6834)](LICENSE)
 
 课程：《人工智能》期末课程论文配套项目  
-作者：吴启轩（202425220223） · 指导教师：王美华 副教授 · 华南农业大学 数学与信息学院（软件学院）  
-课程论文：[`docs/TRACE-KG_课程论文_吴启轩.pdf`](docs/TRACE-KG_课程论文_吴启轩.pdf) · DEMO 视频：[`docs/TRACE-KG_DEMO.mp4`](docs/TRACE-KG_DEMO.mp4)（59 s，1440×900）
 
 ---
 
