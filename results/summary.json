@@ -4,7 +4,7 @@
   "subtitle": "结构引导 · 小样本校准 · 对比式证据增强",
   "generated_at": "2026-12-18 16:34",
   "system": "离线可复现（Mock LLM 模拟器；支持 OpenAI 兼容接口）",
-  "github": "https://github.com/ClearViper3/TRACE-KG"
+  "github": "https://github.com/ClearVIper3/TRACE-KG"
  },
  "graph": {
   "entities": 372,

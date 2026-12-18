@@ -82,7 +82,7 @@ def main():
             "subtitle": "结构引导 · 小样本校准 · 对比式证据增强",
             "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "system": "离线可复现（Mock LLM 模拟器；支持 OpenAI 兼容接口）",
-            "github": "https://github.com/ClearViper3/TRACE-KG",
+            "github": "https://github.com/ClearVIper3/TRACE-KG",
         },
         "graph": main_r["graph"],
         "qa": main_r["qa"],
