@@ -1,0 +1,3246 @@
+{
+ "clean_4hop": {
+  "qid": "Q102",
+  "question": "《因果推断驱动的实体对齐框架（No.125）》这篇论文的作者所在机构所在的城市属于哪个国家？",
+  "gold": "美国",
+  "gold_path": [
+   [
+    "作者",
+    "宋琳"
+   ],
+   [
+    "所属机构",
+    "谷歌研究院"
+   ],
+   [
+    "所在城市",
+    "纽约"
+   ],
+   [
+    "位于国家",
+    "美国"
+   ]
+  ],
+  "hops": 4,
+  "pipeline": {
+   "question": "《因果推断驱动的实体对齐框架（No.125）》这篇论文的作者所在机构所在的城市属于哪个国家？",
+   "qid": "Q102",
+   "parsed": {
+    "start": "因果推断驱动的实体对齐框架（No.125）",
+    "start_type": "论文",
+    "answer_type": "国家",
+    "hops": 4,
+    "template": "论文→国家",
+    "unanswerable": false
+   },
+   "answer": "美国",
+   "search_answer": "美国",
+   "abstain": false,
+   "confidence": {
+    "calibrated": 0.9405,
+    "level": "高",
+    "llm_path_score": 0.6233,
+    "evidence_support": 1.0
+   },
+   "search": {
+    "method": "Hybrid+Guard",
+    "found": true,
+    "path": [
+     [
+      "作者",
+      "何婷"
+     ],
+     [
+      "所属机构",
+      "谷歌研究院"
+     ],
+     [
+      "所在城市",
+      "纽约"
+     ],
+     [
+      "位于国家",
+      "美国"
+     ]
+    ],
+    "path_entities": [
+     "因果推断驱动的实体对齐框架（No.125）",
+     "何婷",
+     "谷歌研究院",
+     "纽约",
+     "美国"
+    ],
+    "expanded": 7,
+    "generated": 51,
+    "steps": 4,
+    "redundant_ratio": 0.2857,
+    "elapsed_ms": 0.912,
+    "tool_expanded": "A* / 混合搜索",
+    "guard_enabled": true,
+    "search_eps": 0.0,
+    "stats": {
+     "quarantine_size": 0,
+     "replayed_edges": 0,
+     "llm_calls": 28,
+     "llm_veto": 0,
+     "llm_soft_veto": 1,
+     "llm_disagree": 0
+    }
+   },
+   "evidence": {
+    "steps": [
+     {
+      "step": 0,
+      "query": "《因果推断驱动的实体对齐框架（No.125）》这篇论文的作者所在机构所在的城市属于哪个国家？",
+      "current": "因果推断驱动的实体对齐框架（No.125）",
+      "candidates": [
+       {
+        "doc_id": "D01246",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。",
+        "score": -17.2434,
+        "bm25": 0.9718,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "D01244",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是宋琳。",
+        "score": -17.3754,
+        "bm25": 0.9834,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "宋琳"
+       },
+       {
+        "doc_id": "D01250",
+        "text": "论文《因果推断驱动的实体对齐框架（No.125）》发表于SIGIR。",
+        "score": -19.5178,
+        "bm25": 0.8623,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "发表于",
+        "object": "SIGIR"
+       },
+       {
+        "doc_id": "D01248",
+        "text": "论文《因果推断驱动的实体对齐框架（No.125）》的研究主题是因果推断。",
+        "score": -19.7408,
+        "bm25": 0.9118,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "研究主题",
+        "object": "因果推断"
+       },
+       {
+        "doc_id": "D01249",
+        "text": "主题“因果推断”的论文包括《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -20.7552,
+        "bm25": 0.9678,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断",
+        "relation": "主题论文",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "D01245",
+        "text": "宋琳撰写了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -21.6517,
+        "bm25": 0.9065,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "宋琳",
+        "relation": "撰写",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "D01251",
+        "text": "会议SIGIR收录了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -21.6796,
+        "bm25": 0.8039,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "SIGIR",
+        "relation": "收录论文",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "N00160",
+        "text": "陈杰撰写了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -21.6801,
+        "bm25": 0.909,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "陈杰",
+        "relation": "撰写",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "D01247",
+        "text": "何婷撰写了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -21.7291,
+        "bm25": 0.9133,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "N00391",
+        "text": "《何婷》的作者是因果推断驱动的实体对齐框架（No.125）。",
+        "score": -24.8831,
+        "bm25": 0.9784,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "何婷",
+        "relation": "作者",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D01246",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "何婷",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "因果推断驱动的实体对齐框架（No.125）",
+         "作者",
+         "何婷"
+        ]
+       },
+       {
+        "doc_id": "D01244",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是宋琳。",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "宋琳",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "因果推断驱动的实体对齐框架（No.125）",
+         "作者",
+         "宋琳"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 8
+     },
+     {
+      "step": 1,
+      "query": "何婷 国家",
+      "current": "何婷",
+      "candidates": [
+       {
+        "doc_id": "D00198",
+        "text": "作者何婷的所属机构是谷歌研究院。",
+        "score": -17.4788,
+        "bm25": 0.8256,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "所属机构",
+        "object": "谷歌研究院"
+       },
+       {
+        "doc_id": "D00493",
+        "text": "何婷撰写了论文《面向路径搜索的因果推断模型（No.31）》。",
+        "score": -18.886,
+        "bm25": 0.8108,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "面向路径搜索的因果推断模型（No.31）"
+       },
+       {
+        "doc_id": "N00178",
+        "text": "何婷撰写了论文《面向序列建模的强化学习模型（No.141）》。",
+        "score": -18.9162,
+        "bm25": 0.8108,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "面向序列建模的强化学习模型（No.141）"
+       },
+       {
+        "doc_id": "D01247",
+        "text": "何婷撰写了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -19.019,
+        "bm25": 0.8198,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "N00216",
+        "text": "何婷撰写了论文《面向语义匹配的图神经网络模型（No.07）》。",
+        "score": -19.2099,
+        "bm25": 0.8172,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "面向语义匹配的图神经网络模型（No.07）"
+       },
+       {
+        "doc_id": "D00199",
+        "text": "机构谷歌研究院的成员包括何婷。",
+        "score": -21.3732,
+        "bm25": 0.84,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "N00391",
+        "text": "《何婷》的作者是因果推断驱动的实体对齐框架（No.125）。",
+        "score": -22.3641,
+        "bm25": 0.8268,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "何婷",
+        "relation": "作者",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "D00492",
+        "text": "《面向路径搜索的因果推断模型（No.31）》的作者是何婷。",
+        "score": -22.6993,
+        "bm25": 0.8136,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "面向路径搜索的因果推断模型（No.31）",
+        "relation": "作者",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "D00686",
+        "text": "《面向分布式训练的因果推断模型（No.56）》的作者是何婷。",
+        "score": -22.8057,
+        "bm25": 0.8002,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "面向分布式训练的因果推断模型（No.56）",
+        "relation": "作者",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "D01246",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。",
+        "score": -22.8233,
+        "bm25": 0.8218,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "何婷"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D00198",
+        "text": "作者何婷的所属机构是谷歌研究院。",
+        "subject": "何婷",
+        "relation": "所属机构",
+        "object": "谷歌研究院",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "何婷",
+         "所属机构",
+         "谷歌研究院"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 9
+     },
+     {
+      "step": 2,
+      "query": "谷歌研究院 国家",
+      "current": "谷歌研究院",
+      "candidates": [
+       {
+        "doc_id": "D00044",
+        "text": "机构谷歌研究院所在的城市是纽约。",
+        "score": -18.8059,
+        "bm25": 0.8435,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "D00199",
+        "text": "机构谷歌研究院的成员包括何婷。",
+        "score": -18.8799,
+        "bm25": 0.8748,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "D00197",
+        "text": "机构谷歌研究院的成员包括宋琳。",
+        "score": -18.9135,
+        "bm25": 0.8778,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "宋琳"
+       },
+       {
+        "doc_id": "N00175",
+        "text": "机构谷歌研究院的成员包括刘文。",
+        "score": -19.0146,
+        "bm25": 0.8866,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "刘文"
+       },
+       {
+        "doc_id": "N00411",
+        "text": "论文《谷歌研究院》发表于宋琳。",
+        "score": -22.689,
+        "bm25": 1.0,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "谷歌研究院",
+        "relation": "发表于",
+        "object": "宋琳"
+       },
+       {
+        "doc_id": "D00196",
+        "text": "作者宋琳的所属机构是谷歌研究院。",
+        "score": -22.8265,
+        "bm25": 0.8418,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "宋琳",
+        "relation": "所属机构",
+        "object": "谷歌研究院"
+       },
+       {
+        "doc_id": "N00539",
+        "text": "机构谷歌研究院所在的城市是纽约。论文《基于大语言模型的表征学习方法研究（No.176）》引用了论文《一种改进的语音识别算法及其在语义匹配中的应用（No.52）》。",
+        "score": -23.0012,
+        "bm25": 0.4995,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "D00198",
+        "text": "作者何婷的所属机构是谷歌研究院。",
+        "score": -23.05,
+        "bm25": 0.8613,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "所属机构",
+        "object": "谷歌研究院"
+       },
+       {
+        "doc_id": "N00406",
+        "text": "城市微软亚洲研究院位于刘文。",
+        "score": -25.0337,
+        "bm25": 0.284,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "微软亚洲研究院",
+        "relation": "位于国家",
+        "object": "刘文"
+       },
+       {
+        "doc_id": "N00599",
+        "text": "主题“推荐系统”的论文包括《一种改进的推荐系统算法及其在多模态融合中的应用（No.85）》。机构谷歌研究院的成员包括何婷。",
+        "score": -27.1532,
+        "bm25": 0.5583,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "推荐系统",
+        "relation": "主题论文",
+        "object": "一种改进的推荐系统算法及其在多模态融合中的应用（No.85）"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D00044",
+        "text": "机构谷歌研究院所在的城市是纽约。",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "谷歌研究院",
+         "所在城市",
+         "纽约"
+        ]
+       },
+       {
+        "doc_id": "D00199",
+        "text": "机构谷歌研究院的成员包括何婷。",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "何婷",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "谷歌研究院",
+         "成员",
+         "何婷"
+        ]
+       },
+       {
+        "doc_id": "D00197",
+        "text": "机构谷歌研究院的成员包括宋琳。",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "宋琳",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "谷歌研究院",
+         "成员",
+         "宋琳"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 7
+     },
+     {
+      "step": 3,
+      "query": "纽约 国家",
+      "current": "纽约",
+      "candidates": [
+       {
+        "doc_id": "D00013",
+        "text": "城市纽约位于美国。",
+        "score": -15.6715,
+        "bm25": 0.8895,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "纽约",
+        "relation": "位于国家",
+        "object": "美国"
+       },
+       {
+        "doc_id": "N00623",
+        "text": "城市纽约位于美国的说法并不成立。",
+        "score": -21.0323,
+        "bm25": 0.7241,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "negation",
+        "subject": "纽约",
+        "relation": "位于国家",
+        "object": "美国"
+       },
+       {
+        "doc_id": "N00223",
+        "text": "纽约撰写了论文《美国》。",
+        "score": -22.5994,
+        "bm25": 1.0,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "纽约",
+        "relation": "撰写",
+        "object": "美国"
+       },
+       {
+        "doc_id": "D00044",
+        "text": "机构谷歌研究院所在的城市是纽约。",
+        "score": -22.9283,
+        "bm25": 0.6424,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "D00045",
+        "text": "机构哥伦比亚大学所在的城市是纽约。",
+        "score": -23.1009,
+        "bm25": 0.6381,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "哥伦比亚大学",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "N00543",
+        "text": "论文《一种改进的图神经网络算法及其在知识推理中的应用（No.05）》的研究主题是图神经网络。城市纽约位于美国。",
+        "score": -26.3236,
+        "bm25": 0.4927,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "一种改进的图神经网络算法及其在知识推理中的应用（No.05）",
+        "relation": "研究主题",
+        "object": "图神经网络"
+       },
+       {
+        "doc_id": "N00539",
+        "text": "机构谷歌研究院所在的城市是纽约。论文《基于大语言模型的表征学习方法研究（No.176）》引用了论文《一种改进的语音识别算法及其在语义匹配中的应用（No.52）》。",
+        "score": -27.0117,
+        "bm25": 0.3652,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "D01848",
+        "text": "《一种改进的图神经网络算法及其在序列建模中的应用（No.199）》的作者是吴平。",
+        "score": -28.0804,
+        "bm25": 0.2572,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "一种改进的图神经网络算法及其在序列建模中的应用（No.199）",
+        "relation": "作者",
+        "object": "吴平"
+       },
+       {
+        "doc_id": "N00138",
+        "text": "主题“推荐系统”的论文包括《一种改进的图神经网络算法及其在序列建模中的应用（No.199）》。",
+        "score": -28.3309,
+        "bm25": 0.2608,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "推荐系统",
+        "relation": "主题论文",
+        "object": "一种改进的图神经网络算法及其在序列建模中的应用（No.199）"
+       },
+       {
+        "doc_id": "D02037",
+        "text": "论文《一种改进的图神经网络算法及其在序列建模中的应用（No.145）》引用了论文《实体对齐中的强化学习关键技术（No.13）》。",
+        "score": -29.7846,
+        "bm25": 0.3539,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "一种改进的图神经网络算法及其在序列建模中的应用（No.145）",
+        "relation": "引用",
+        "object": "实体对齐中的强化学习关键技术（No.13）"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D00013",
+        "text": "城市纽约位于美国。",
+        "subject": "纽约",
+        "relation": "位于国家",
+        "object": "美国",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "纽约",
+         "位于国家",
+         "美国"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 9
+     }
+    ],
+    "evidence": [
+     {
+      "doc_id": "D01246",
+      "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。",
+      "score": -17.2434,
+      "bm25": 0.9718,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "因果推断驱动的实体对齐框架（No.125）",
+      "relation": "作者",
+      "object": "何婷",
+      "step": 0
+     },
+     {
+      "doc_id": "D01244",
+      "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是宋琳。",
+      "score": -17.3754,
+      "bm25": 0.9834,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "因果推断驱动的实体对齐框架（No.125）",
+      "relation": "作者",
+      "object": "宋琳",
+      "step": 0
+     },
+     {
+      "doc_id": "D00198",
+      "text": "作者何婷的所属机构是谷歌研究院。",
+      "score": -17.4788,
+      "bm25": 0.8256,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "何婷",
+      "relation": "所属机构",
+      "object": "谷歌研究院",
+      "step": 1
+     },
+     {
+      "doc_id": "D00044",
+      "text": "机构谷歌研究院所在的城市是纽约。",
+      "score": -18.8059,
+      "bm25": 0.8435,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "谷歌研究院",
+      "relation": "所在城市",
+      "object": "纽约",
+      "step": 2
+     },
+     {
+      "doc_id": "D00199",
+      "text": "机构谷歌研究院的成员包括何婷。",
+      "score": -18.8799,
+      "bm25": 0.8748,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "谷歌研究院",
+      "relation": "成员",
+      "object": "何婷",
+      "step": 2
+     },
+     {
+      "doc_id": "D00197",
+      "text": "机构谷歌研究院的成员包括宋琳。",
+      "score": -18.9135,
+      "bm25": 0.8778,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "谷歌研究院",
+      "relation": "成员",
+      "object": "宋琳",
+      "step": 2
+     },
+     {
+      "doc_id": "D00013",
+      "text": "城市纽约位于美国。",
+      "score": -15.6715,
+      "bm25": 0.8895,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "纽约",
+      "relation": "位于国家",
+      "object": "美国",
+      "step": 3
+     }
+    ],
+    "n_candidates": 40,
+    "n_kept": 7,
+    "filtered": 33
+   },
+   "generation": {
+    "raw_text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。作者何婷的所属机构是谷歌研究院。机构谷歌研究院所在的城市是纽约。城市纽约位于美国。因此答案是「美国」。",
+    "raw_answer": "美国",
+    "final_text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。作者何婷的所属机构是谷歌研究院。机构谷歌研究院所在的城市是纽约。城市纽约位于美国。因此答案是「美国」。",
+    "hallucination_rate": 0.0,
+    "hallucination_injected": false,
+    "corruption_note": ""
+   },
+   "claims": [
+    {
+     "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。",
+     "subject": "因果推断驱动的实体对齐框架（No.125）",
+     "relation": "作者",
+     "object": "何婷",
+     "corrupted": false,
+     "corruption": null,
+     "supported": true,
+     "hallucinated": false,
+     "grounded": true,
+     "kg_exact": true,
+     "evidence_score": 0.9136,
+     "evidence_doc": "D01246",
+     "evidence_exact": true
+    },
+    {
+     "text": "作者何婷的所属机构是谷歌研究院。",
+     "subject": "何婷",
+     "relation": "所属机构",
+     "object": "谷歌研究院",
+     "corrupted": false,
+     "corruption": null,
+     "supported": true,
+     "hallucinated": false,
+     "grounded": true,
+     "kg_exact": true,
+     "evidence_score": 0.9136,
+     "evidence_doc": "D00198",
+     "evidence_exact": true
+    },
+    {
+     "text": "机构谷歌研究院所在的城市是纽约。",
+     "subject": "谷歌研究院",
+     "relation": "所在城市",
+     "object": "纽约",
+     "corrupted": false,
+     "corruption": null,
+     "supported": true,
+     "hallucinated": false,
+     "grounded": true,
+     "kg_exact": true,
+     "evidence_score": 0.9136,
+     "evidence_doc": "D00044",
+     "evidence_exact": true
+    },
+    {
+     "text": "城市纽约位于美国。",
+     "subject": "纽约",
+     "relation": "位于国家",
+     "object": "美国",
+     "corrupted": false,
+     "corruption": null,
+     "supported": true,
+     "hallucinated": false,
+     "grounded": true,
+     "kg_exact": true,
+     "evidence_score": 0.9136,
+     "evidence_doc": "D00013",
+     "evidence_exact": true
+    }
+   ],
+   "repaired_claims": [
+    {
+     "subject": "因果推断驱动的实体对齐框架（No.125）",
+     "relation": "作者",
+     "object": "何婷",
+     "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。"
+    },
+    {
+     "subject": "何婷",
+     "relation": "所属机构",
+     "object": "谷歌研究院",
+     "text": "作者何婷的所属机构是谷歌研究院。"
+    },
+    {
+     "subject": "谷歌研究院",
+     "relation": "所在城市",
+     "object": "纽约",
+     "text": "机构谷歌研究院所在的城市是纽约。"
+    },
+    {
+     "subject": "纽约",
+     "relation": "位于国家",
+     "object": "美国",
+     "text": "城市纽约位于美国。"
+    }
+   ],
+   "verification": {
+    "n_claims": 4,
+    "n_hallucinated": 0,
+    "n_grounded": 4,
+    "grounding_rate": 1.0,
+    "repaired": 0,
+    "unresolved": 0,
+    "repair_methods": [
+     "保留",
+     "保留",
+     "保留",
+     "保留"
+    ],
+    "repair_answer": "美国",
+    "kg_used": true
+   },
+   "timing": {
+    "search_ms": 0.912,
+    "evidence_ms": 23.528,
+    "verify_ms": 1.955,
+    "total_ms": 26.395
+   },
+   "trace": {
+    "expanded": [
+     {
+      "qid": "Q102",
+      "action": "expand",
+      "entity": "因果推断驱动的实体对齐框架（No.125）",
+      "type": "论文",
+      "depth": 0,
+      "g": 0,
+      "h": 5.8416,
+      "f": 5.8416,
+      "ml_p": 0.7771,
+      "llm_s": 0.0,
+      "path": []
+     },
+     {
+      "qid": "Q102",
+      "action": "expand",
+      "entity": "SIGIR",
+      "type": "会议",
+      "depth": 1,
+      "g": 1,
+      "h": 3.3213,
+      "f": 4.3213,
+      "ml_p": 0.1795,
+      "llm_s": 0.3328,
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ]
+      ]
+     },
+     {
+      "qid": "Q102",
+      "action": "expand",
+      "entity": "因果推断",
+      "type": "主题",
+      "depth": 1,
+      "g": 1,
+      "h": 3.4622,
+      "f": 4.4622,
+      "ml_p": 0.0258,
+      "llm_s": 0.3328,
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ]
+      ]
+     },
+     {
+      "qid": "Q102",
+      "action": "expand",
+      "entity": "何婷",
+      "type": "作者",
+      "depth": 1,
+      "g": 1,
+      "h": 4.1089,
+      "f": 5.1089,
+      "ml_p": 0.2488,
+      "llm_s": 0.4917,
+      "path": [
+       [
+        "作者",
+        "何婷"
+       ]
+      ]
+     },
+     {
+      "qid": "Q102",
+      "action": "expand",
+      "entity": "谷歌研究院",
+      "type": "机构",
+      "depth": 2,
+      "g": 2,
+      "h": 2.464,
+      "f": 4.464,
+      "ml_p": 0.174,
+      "llm_s": 0.75,
+      "path": [
+       [
+        "作者",
+        "何婷"
+       ],
+       [
+        "所属机构",
+        "谷歌研究院"
+       ]
+      ]
+     },
+     {
+      "qid": "Q102",
+      "action": "expand",
+      "entity": "纽约",
+      "type": "城市",
+      "depth": 3,
+      "g": 3,
+      "h": 0.9642,
+      "f": 3.9642,
+      "ml_p": 0.2578,
+      "llm_s": 0.875,
+      "path": [
+       [
+        "作者",
+        "何婷"
+       ],
+       [
+        "所属机构",
+        "谷歌研究院"
+       ],
+       [
+        "所在城市",
+        "纽约"
+       ]
+      ]
+     },
+     {
+      "qid": "Q102",
+      "action": "expand",
+      "entity": "美国",
+      "type": "国家",
+      "depth": 4,
+      "g": 4,
+      "h": -1.2087,
+      "f": 2.7913,
+      "ml_p": 0.3982,
+      "llm_s": 1.0,
+      "path": [
+       [
+        "作者",
+        "何婷"
+       ],
+       [
+        "所属机构",
+        "谷歌研究院"
+       ],
+       [
+        "所在城市",
+        "纽约"
+       ],
+       [
+        "位于国家",
+        "美国"
+       ]
+      ]
+     }
+    ],
+    "pruned": [
+     {
+      "entity": "融合语音识别的分布式训练系统设计与实现（No.47）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "融合语音识别的分布式训练系统设计与实现（No.47）"
+       ]
+      ]
+     },
+     {
+      "entity": "基于语音识别的多模态融合方法研究（No.67）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "基于语音识别的多模态融合方法研究（No.67）"
+       ]
+      ]
+     },
+     {
+      "entity": "一种改进的联邦学习算法及其在路径搜索中的应用（No.77）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "一种改进的联邦学习算法及其在路径搜索中的应用（No.77）"
+       ]
+      ]
+     },
+     {
+      "entity": "基于强化学习的知识推理方法研究（No.79）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "基于强化学习的知识推理方法研究（No.79）"
+       ]
+      ]
+     },
+     {
+      "entity": "面向推荐决策的图神经网络模型（No.109）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "面向推荐决策的图神经网络模型（No.109）"
+       ]
+      ]
+     },
+     {
+      "entity": "图神经网络驱动的路径搜索框架（No.115）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "图神经网络驱动的路径搜索框架（No.115）"
+       ]
+      ]
+     },
+     {
+      "entity": "一种改进的多模态学习算法及其在分布式训练中的应用（No.122）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "一种改进的多模态学习算法及其在分布式训练中的应用（No.122）"
+       ]
+      ]
+     },
+     {
+      "entity": "基于多模态学习的推荐决策方法研究（No.139）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "基于多模态学习的推荐决策方法研究（No.139）"
+       ]
+      ]
+     },
+     {
+      "entity": "一种改进的图神经网络算法及其在推荐决策中的应用（No.154）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "一种改进的图神经网络算法及其在推荐决策中的应用（No.154）"
+       ]
+      ]
+     },
+     {
+      "entity": "一种改进的推荐系统算法及其在多模态融合中的应用（No.155）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "一种改进的推荐系统算法及其在多模态融合中的应用（No.155）"
+       ]
+      ]
+     },
+     {
+      "entity": "面向知识推理的大语言模型模型（No.185）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "面向知识推理的大语言模型模型（No.185）"
+       ]
+      ]
+     },
+     {
+      "entity": "基于联邦学习的语义匹配方法研究（No.186）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“收录论文”不携带地理归属信息",
+      "path": [
+       [
+        "发表于",
+        "SIGIR"
+       ],
+       [
+        "收录论文",
+        "基于联邦学习的语义匹配方法研究（No.186）"
+       ]
+      ]
+     },
+     {
+      "entity": "表征学习中的因果推断关键技术（No.02）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "表征学习中的因果推断关键技术（No.02）"
+       ]
+      ]
+     },
+     {
+      "entity": "基于因果推断的路径搜索方法研究（No.09）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "基于因果推断的路径搜索方法研究（No.09）"
+       ]
+      ]
+     },
+     {
+      "entity": "因果推断驱动的推荐决策框架（No.23）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "因果推断驱动的推荐决策框架（No.23）"
+       ]
+      ]
+     },
+     {
+      "entity": "一种改进的因果推断算法及其在实体对齐中的应用（No.25）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "一种改进的因果推断算法及其在实体对齐中的应用（No.25）"
+       ]
+      ]
+     },
+     {
+      "entity": "面向路径搜索的因果推断模型（No.31）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "面向路径搜索的因果推断模型（No.31）"
+       ]
+      ]
+     },
+     {
+      "entity": "推荐决策中的因果推断关键技术（No.33）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "推荐决策中的因果推断关键技术（No.33）"
+       ]
+      ]
+     },
+     {
+      "entity": "面向实体对齐的因果推断模型（No.38）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "面向实体对齐的因果推断模型（No.38）"
+       ]
+      ]
+     },
+     {
+      "entity": "融合因果推断的序列建模系统设计与实现（No.42）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "融合因果推断的序列建模系统设计与实现（No.42）"
+       ]
+      ]
+     },
+     {
+      "entity": "面向实体对齐的因果推断模型（No.45）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "面向实体对齐的因果推断模型（No.45）"
+       ]
+      ]
+     },
+     {
+      "entity": "面向语义匹配的因果推断模型（No.54）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "面向语义匹配的因果推断模型（No.54）"
+       ]
+      ]
+     },
+     {
+      "entity": "面向分布式训练的因果推断模型（No.56）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "面向分布式训练的因果推断模型（No.56）"
+       ]
+      ]
+     },
+     {
+      "entity": "分布式训练中的因果推断关键技术（No.58）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "分布式训练中的因果推断关键技术（No.58）"
+       ]
+      ]
+     },
+     {
+      "entity": "面向实体对齐的因果推断模型（No.62）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "面向实体对齐的因果推断模型（No.62）"
+       ]
+      ]
+     },
+     {
+      "entity": "融合因果推断的路径搜索系统设计与实现（No.71）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "融合因果推断的路径搜索系统设计与实现（No.71）"
+       ]
+      ]
+     },
+     {
+      "entity": "融合因果推断的语义匹配系统设计与实现（No.87）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "融合因果推断的语义匹配系统设计与实现（No.87）"
+       ]
+      ]
+     },
+     {
+      "entity": "因果推断驱动的分布式训练框架（No.96）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "因果推断驱动的分布式训练框架（No.96）"
+       ]
+      ]
+     },
+     {
+      "entity": "因果推断驱动的分布式训练框架（No.113）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "因果推断驱动的分布式训练框架（No.113）"
+       ]
+      ]
+     },
+     {
+      "entity": "面向序列建模的因果推断模型（No.114）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "面向序列建模的因果推断模型（No.114）"
+       ]
+      ]
+     },
+     {
+      "entity": "知识推理中的因果推断关键技术（No.119）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "知识推理中的因果推断关键技术（No.119）"
+       ]
+      ]
+     },
+     {
+      "entity": "知识推理中的因果推断关键技术（No.120）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "知识推理中的因果推断关键技术（No.120）"
+       ]
+      ]
+     },
+     {
+      "entity": "一种改进的因果推断算法及其在问答系统中的应用（No.158）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "一种改进的因果推断算法及其在问答系统中的应用（No.158）"
+       ]
+      ]
+     },
+     {
+      "entity": "因果推断驱动的分布式训练框架（No.175）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E2",
+      "reason": "答案类型为国家，关系“主题论文”不携带地理归属信息",
+      "path": [
+       [
+        "研究主题",
+        "因果推断"
+       ],
+       [
+        "主题论文",
+        "因果推断驱动的分布式训练框架（No.175）"
+       ]
+      ]
+     },
+     {
+      "entity": "宋琳",
+      "depth": 3,
+      "source": "llm_soft",
+      "reason": "置信度 0.55 低于门限 0.75，降级为软惩罚",
+      "conf": 0.55,
+      "path": [
+       [
+        "作者",
+        "何婷"
+       ],
+       [
+        "所属机构",
+        "谷歌研究院"
+       ],
+       [
+        "成员",
+        "宋琳"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     [
+      "作者",
+      "何婷"
+     ],
+     [
+      "所属机构",
+      "谷歌研究院"
+     ],
+     [
+      "所在城市",
+      "纽约"
+     ],
+     [
+      "位于国家",
+      "美国"
+     ]
+    ],
+    "pass_id": 0,
+    "expanded_count": 7
+   }
+  },
+  "method_compare": {
+   "BFS": {
+    "expanded": 25,
+    "correct": false,
+    "pred": null
+   },
+   "A*(无启发)": {
+    "expanded": 25,
+    "correct": false,
+    "pred": null
+   },
+   "A*(手写h)": {
+    "expanded": 25,
+    "correct": false,
+    "pred": null
+   },
+   "A*(GA优化h)": {
+    "expanded": 7,
+    "correct": true,
+    "pred": "美国"
+   },
+   "MCTS": {
+    "expanded": 25,
+    "correct": false,
+    "pred": null
+   },
+   "A*(无启发)+LLM": {
+    "expanded": 25,
+    "correct": false,
+    "pred": null
+   },
+   "A*(GA h)+LLM": {
+    "expanded": 7,
+    "correct": true,
+    "pred": "美国"
+   },
+   "Hybrid": {
+    "expanded": 7,
+    "correct": true,
+    "pred": "美国"
+   },
+   "Hybrid(无启发)": {
+    "expanded": 16,
+    "correct": true,
+    "pred": "美国"
+   }
+  }
+ },
+ "guard_rescue": {
+  "qid": "Q011",
+  "question": "《融合强化学习的路径搜索系统设计与实现（No.143）》这篇论文的作者来自哪个机构？",
+  "gold": "中国科学技术大学",
+  "gold_path": [
+   [
+    "作者",
+    "黄文"
+   ],
+   [
+    "所属机构",
+    "中国科学技术大学"
+   ]
+  ],
+  "plain": {
+   "answer": "华为诺亚方舟实验室",
+   "correct": false,
+   "expanded": 5,
+   "veto": 3,
+   "calls": 25,
+   "pruned": [
+    {
+     "entity": "黄文",
+     "depth": 1,
+     "source": "llm_veto",
+     "reason": "否决：（幻觉）否定了合理分支",
+     "conf": 0.593,
+     "path": [
+      [
+       "作者",
+       "黄文"
+      ]
+     ]
+    },
+    {
+     "entity": "徐明",
+     "depth": 1,
+     "source": "llm_veto",
+     "reason": "否决：（幻觉）否定了合理分支",
+     "conf": 0.754,
+     "path": [
+      [
+       "作者",
+       "徐明"
+      ]
+     ]
+    },
+    {
+     "entity": "中国科学技术大学",
+     "depth": 2,
+     "source": "llm_veto",
+     "reason": "否决：（幻觉）否定了合理分支",
+     "conf": 0.568,
+     "path": [
+      [
+       "作者",
+       "曹超"
+      ],
+      [
+       "所属机构",
+       "中国科学技术大学"
+      ]
+     ]
+    },
+    {
+     "entity": "面向实体对齐的因果推断模型（No.38）",
+     "depth": 2,
+     "source": "rule",
+     "rule": "E1",
+     "reason": "距答案仅约1.0跳，下一步必须走向机构，而候选是论文",
+     "path": [
+      [
+       "作者",
+       "曹超"
+      ],
+      [
+       "撰写",
+       "面向实体对齐的因果推断模型（No.38）"
+      ]
+     ]
+    },
+    {
+     "entity": "一种改进的推荐系统算法及其在推荐决策中的应用（No.192）",
+     "depth": 2,
+     "source": "rule",
+     "rule": "E1",
+     "reason": "距答案仅约1.0跳，下一步必须走向机构，而候选是论文",
+     "path": [
+      [
+       "作者",
+       "曹超"
+      ],
+      [
+       "撰写",
+       "一种改进的推荐系统算法及其在推荐决策中的应用（No.192）"
+      ]
+     ]
+    },
+    {
+     "entity": "面向分布式训练的推荐系统模型（No.70）",
+     "depth": 3,
+     "source": "rule",
+     "rule": "E1",
+     "reason": "距答案仅约1.0跳，下一步必须走向机构，而候选是论文",
+     "path": [
+      [
+       "引用",
+       "融合推荐系统的路径搜索系统设计与实现（No.73）"
+      ],
+      [
+       "作者",
+       "黄明"
+      ],
+      [
+       "撰写",
+       "面向分布式训练的推荐系统模型（No.70）"
+      ]
+     ]
+    }
+   ],
+   "expanded_trace": [
+    {
+     "qid": "Q011",
+     "action": "expand",
+     "entity": "融合强化学习的路径搜索系统设计与实现（No.143）",
+     "type": "论文",
+     "depth": 0,
+     "g": 0,
+     "h": 3.5333,
+     "f": 3.5333,
+     "ml_p": 0.8504,
+     "llm_s": 0.0,
+     "path": []
+    },
+    {
+     "qid": "Q011",
+     "action": "expand",
+     "entity": "曹超",
+     "type": "作者",
+     "depth": 1,
+     "g": 1,
+     "h": 0.3811,
+     "f": 1.3811,
+     "ml_p": 0.8965,
+     "llm_s": 0.875,
+     "path": [
+      [
+       "作者",
+       "曹超"
+      ]
+     ]
+    },
+    {
+     "qid": "Q011",
+     "action": "expand",
+     "entity": "融合推荐系统的路径搜索系统设计与实现（No.73）",
+     "type": "论文",
+     "depth": 1,
+     "g": 1,
+     "h": 3.1097,
+     "f": 4.1097,
+     "ml_p": 0.5339,
+     "llm_s": 0.325,
+     "path": [
+      [
+       "引用",
+       "融合推荐系统的路径搜索系统设计与实现（No.73）"
+      ]
+     ]
+    },
+    {
+     "qid": "Q011",
+     "action": "expand",
+     "entity": "黄明",
+     "type": "作者",
+     "depth": 2,
+     "g": 2,
+     "h": 0.6209,
+     "f": 2.6209,
+     "ml_p": 0.5946,
+     "llm_s": 0.875,
+     "path": [
+      [
+       "引用",
+       "融合推荐系统的路径搜索系统设计与实现（No.73）"
+      ],
+      [
+       "作者",
+       "黄明"
+      ]
+     ]
+    },
+    {
+     "qid": "Q011",
+     "action": "expand",
+     "entity": "华为诺亚方舟实验室",
+     "type": "机构",
+     "depth": 3,
+     "g": 3,
+     "h": -1.517,
+     "f": 1.483,
+     "ml_p": 0.6934,
+     "llm_s": 1.0,
+     "path": [
+      [
+       "引用",
+       "融合推荐系统的路径搜索系统设计与实现（No.73）"
+      ],
+      [
+       "作者",
+       "黄明"
+      ],
+      [
+       "所属机构",
+       "华为诺亚方舟实验室"
+      ]
+     ]
+    }
+   ]
+  },
+  "guard": {
+   "answer": "中国科学技术大学",
+   "correct": true,
+   "expanded": 3,
+   "veto": 0,
+   "soft_veto": 3,
+   "disagree": 1,
+   "replayed_edges": 0,
+   "pruned": [
+    {
+     "entity": "黄文",
+     "depth": 1,
+     "source": "llm_soft",
+     "reason": "首跳受保护，原否决降级为软惩罚",
+     "conf": 0.604,
+     "path": [
+      [
+       "作者",
+       "黄文"
+      ]
+     ]
+    },
+    {
+     "entity": "徐明",
+     "depth": 1,
+     "source": "llm_soft",
+     "reason": "首跳受保护，原否决降级为软惩罚",
+     "conf": 0.836,
+     "path": [
+      [
+       "作者",
+       "徐明"
+      ]
+     ]
+    },
+    {
+     "entity": "曹超",
+     "depth": 1,
+     "source": "llm_soft",
+     "reason": "双检不一致，转为存疑分支（软惩罚）",
+     "conf": 0.936,
+     "path": [
+      [
+       "作者",
+       "曹超"
+      ]
+     ]
+    },
+    {
+     "entity": "面向实体对齐的因果推断模型（No.38）",
+     "depth": 2,
+     "source": "rule",
+     "rule": "E1",
+     "reason": "距答案仅约1.0跳，下一步必须走向机构，而候选是论文",
+     "path": [
+      [
+       "作者",
+       "黄文"
+      ],
+      [
+       "撰写",
+       "面向实体对齐的因果推断模型（No.38）"
+      ]
+     ]
+    }
+   ],
+   "expanded_trace": [
+    {
+     "qid": "Q011",
+     "action": "expand",
+     "entity": "融合强化学习的路径搜索系统设计与实现（No.143）",
+     "type": "论文",
+     "depth": 0,
+     "g": 0,
+     "h": 3.5333,
+     "f": 3.5333,
+     "ml_p": 0.8504,
+     "llm_s": 0.0,
+     "path": []
+    },
+    {
+     "qid": "Q011",
+     "action": "expand",
+     "entity": "黄文",
+     "type": "作者",
+     "depth": 1,
+     "g": 1,
+     "h": 1.8649,
+     "f": 2.8649,
+     "ml_p": 0.9145,
+     "llm_s": 0.875,
+     "path": [
+      [
+       "作者",
+       "黄文"
+      ]
+     ]
+    },
+    {
+     "qid": "Q011",
+     "action": "expand",
+     "entity": "中国科学技术大学",
+     "type": "机构",
+     "depth": 2,
+     "g": 2,
+     "h": -1.4394,
+     "f": 0.5606,
+     "ml_p": 0.9304,
+     "llm_s": 0.8673,
+     "path": [
+      [
+       "作者",
+       "黄文"
+      ],
+      [
+       "所属机构",
+       "中国科学技术大学"
+      ]
+     ]
+    }
+   ]
+  },
+  "pipeline": {
+   "question": "《融合强化学习的路径搜索系统设计与实现（No.143）》这篇论文的作者来自哪个机构？",
+   "qid": "Q011",
+   "parsed": {
+    "start": "融合强化学习的路径搜索系统设计与实现（No.143）",
+    "start_type": "论文",
+    "answer_type": "机构",
+    "hops": 2,
+    "template": "论文→机构",
+    "unanswerable": false
+   },
+   "answer": "中国科学技术大学",
+   "search_answer": "中国科学技术大学",
+   "abstain": false,
+   "confidence": {
+    "calibrated": 0.978,
+    "level": "高",
+    "llm_path_score": 0.5808,
+    "evidence_support": 1.0
+   },
+   "search": {
+    "method": "Hybrid+Guard",
+    "found": true,
+    "path": [
+     [
+      "作者",
+      "黄文"
+     ],
+     [
+      "所属机构",
+      "中国科学技术大学"
+     ]
+    ],
+    "path_entities": [
+     "融合强化学习的路径搜索系统设计与实现（No.143）",
+     "黄文",
+     "中国科学技术大学"
+    ],
+    "expanded": 3,
+    "generated": 10,
+    "steps": 2,
+    "redundant_ratio": 0.0,
+    "elapsed_ms": 0.831,
+    "tool_expanded": "A* / 混合搜索",
+    "guard_enabled": true,
+    "search_eps": 0.2,
+    "stats": {
+     "quarantine_size": 0,
+     "replayed_edges": 0,
+     "llm_calls": 16,
+     "llm_veto": 0,
+     "llm_soft_veto": 3,
+     "llm_disagree": 1
+    }
+   },
+   "evidence": {
+    "steps": [
+     {
+      "step": 0,
+      "query": "《融合强化学习的路径搜索系统设计与实现（No.143）》这篇论文的作者来自哪个机构？",
+      "current": "融合强化学习的路径搜索系统设计与实现（No.143）",
+      "candidates": [
+       {
+        "doc_id": "D01390",
+        "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是曹超。",
+        "score": -17.445,
+        "bm25": 0.9733,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+        "relation": "作者",
+        "object": "曹超"
+       },
+       {
+        "doc_id": "D01386",
+        "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是黄文。",
+        "score": -17.4612,
+        "bm25": 0.9778,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+        "relation": "作者",
+        "object": "黄文"
+       },
+       {
+        "doc_id": "D01388",
+        "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是徐明。",
+        "score": -17.5852,
+        "bm25": 0.9855,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+        "relation": "作者",
+        "object": "徐明"
+       },
+       {
+        "doc_id": "D01392",
+        "text": "论文《融合强化学习的路径搜索系统设计与实现（No.143）》的研究主题是强化学习。",
+        "score": -19.9609,
+        "bm25": 0.9294,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+        "relation": "研究主题",
+        "object": "强化学习"
+       },
+       {
+        "doc_id": "D02033",
+        "text": "论文《融合强化学习的路径搜索系统设计与实现（No.143）》引用了论文《融合推荐系统的路径搜索系统设计与实现（No.73）》。",
+        "score": -20.4542,
+        "bm25": 0.943,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+        "relation": "引用",
+        "object": "融合推荐系统的路径搜索系统设计与实现（No.73）"
+       },
+       {
+        "doc_id": "D01393",
+        "text": "主题“强化学习”的论文包括《融合强化学习的路径搜索系统设计与实现（No.143）》。",
+        "score": -20.8565,
+        "bm25": 0.9729,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "强化学习",
+        "relation": "主题论文",
+        "object": "融合强化学习的路径搜索系统设计与实现（No.143）"
+       },
+       {
+        "doc_id": "D01391",
+        "text": "曹超撰写了论文《融合强化学习的路径搜索系统设计与实现（No.143）》。",
+        "score": -21.7512,
+        "bm25": 0.918,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "曹超",
+        "relation": "撰写",
+        "object": "融合强化学习的路径搜索系统设计与实现（No.143）"
+       },
+       {
+        "doc_id": "D01389",
+        "text": "徐明撰写了论文《融合强化学习的路径搜索系统设计与实现（No.143）》。",
+        "score": -21.7839,
+        "bm25": 0.9209,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "徐明",
+        "relation": "撰写",
+        "object": "融合强化学习的路径搜索系统设计与实现（No.143）"
+       },
+       {
+        "doc_id": "N00161",
+        "text": "黄鑫撰写了论文《融合强化学习的路径搜索系统设计与实现（No.143）》。",
+        "score": -21.8885,
+        "bm25": 0.93,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "黄鑫",
+        "relation": "撰写",
+        "object": "融合强化学习的路径搜索系统设计与实现（No.143）"
+       },
+       {
+        "doc_id": "N00392",
+        "text": "主题“徐明”的论文包括《融合强化学习的路径搜索系统设计与实现（No.143）》。",
+        "score": -25.6963,
+        "bm25": 0.9444,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "徐明",
+        "relation": "主题论文",
+        "object": "融合强化学习的路径搜索系统设计与实现（No.143）"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D01390",
+        "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是曹超。",
+        "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+        "relation": "作者",
+        "object": "曹超",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "融合强化学习的路径搜索系统设计与实现（No.143）",
+         "作者",
+         "曹超"
+        ]
+       },
+       {
+        "doc_id": "D01386",
+        "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是黄文。",
+        "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+        "relation": "作者",
+        "object": "黄文",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "融合强化学习的路径搜索系统设计与实现（No.143）",
+         "作者",
+         "黄文"
+        ]
+       },
+       {
+        "doc_id": "D01388",
+        "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是徐明。",
+        "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+        "relation": "作者",
+        "object": "徐明",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "融合强化学习的路径搜索系统设计与实现（No.143）",
+         "作者",
+         "徐明"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 7
+     },
+     {
+      "step": 1,
+      "query": "黄文 机构",
+      "current": "黄文",
+      "candidates": [
+       {
+        "doc_id": "D00148",
+        "text": "作者黄文的所属机构是中国科学技术大学。",
+        "score": -17.0326,
+        "bm25": 0.8904,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "黄文",
+        "relation": "所属机构",
+        "object": "中国科学技术大学"
+       },
+       {
+        "doc_id": "N00096",
+        "text": "作者黄文的所属机构是深圳大学。",
+        "score": -17.1156,
+        "bm25": 1.0,
+        "kept": true,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "黄文",
+        "relation": "所属机构",
+        "object": "深圳大学"
+       },
+       {
+        "doc_id": "N00207",
+        "text": "黄文撰写了论文《面向表征学习的计算机视觉模型（No.133）》。",
+        "score": -20.9697,
+        "bm25": 0.7243,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "黄文",
+        "relation": "撰写",
+        "object": "面向表征学习的计算机视觉模型（No.133）"
+       },
+       {
+        "doc_id": "N00123",
+        "text": "黄文撰写了论文《因果推断驱动的推荐决策框架（No.23）》。",
+        "score": -21.7641,
+        "bm25": 0.7047,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "黄文",
+        "relation": "撰写",
+        "object": "因果推断驱动的推荐决策框架（No.23）"
+       },
+       {
+        "doc_id": "D00547",
+        "text": "黄文撰写了论文《面向实体对齐的因果推断模型（No.38）》。",
+        "score": -21.8637,
+        "bm25": 0.7134,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "黄文",
+        "relation": "撰写",
+        "object": "面向实体对齐的因果推断模型（No.38）"
+       },
+       {
+        "doc_id": "D01387",
+        "text": "黄文撰写了论文《融合强化学习的路径搜索系统设计与实现（No.143）》。",
+        "score": -21.8831,
+        "bm25": 0.6441,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "黄文",
+        "relation": "撰写",
+        "object": "融合强化学习的路径搜索系统设计与实现（No.143）"
+       },
+       {
+        "doc_id": "D00149",
+        "text": "机构中国科学技术大学的成员包括黄文。",
+        "score": -23.3715,
+        "bm25": 0.9364,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "中国科学技术大学",
+        "relation": "成员",
+        "object": "黄文"
+       },
+       {
+        "doc_id": "N00244",
+        "text": "城市黄文位于面向实体对齐的因果推断模型（No.38）。",
+        "score": -24.487,
+        "bm25": 0.6342,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "黄文",
+        "relation": "位于国家",
+        "object": "面向实体对齐的因果推断模型（No.38）"
+       },
+       {
+        "doc_id": "D00546",
+        "text": "《面向实体对齐的因果推断模型（No.38）》的作者是黄文。",
+        "score": -25.8954,
+        "bm25": 0.7194,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "面向实体对齐的因果推断模型（No.38）",
+        "relation": "作者",
+        "object": "黄文"
+       },
+       {
+        "doc_id": "D01386",
+        "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是黄文。",
+        "score": -25.9145,
+        "bm25": 0.6478,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+        "relation": "作者",
+        "object": "黄文"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D00148",
+        "text": "作者黄文的所属机构是中国科学技术大学。",
+        "subject": "黄文",
+        "relation": "所属机构",
+        "object": "中国科学技术大学",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "黄文",
+         "所属机构",
+         "中国科学技术大学"
+        ]
+       },
+       {
+        "doc_id": "N00096",
+        "text": "作者黄文的所属机构是深圳大学。",
+        "subject": "黄文",
+        "relation": "所属机构",
+        "object": "深圳大学",
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "source_triple": null
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 8
+     }
+    ],
+    "evidence": [
+     {
+      "doc_id": "D01390",
+      "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是曹超。",
+      "score": -17.445,
+      "bm25": 0.9733,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+      "relation": "作者",
+      "object": "曹超",
+      "step": 0
+     },
+     {
+      "doc_id": "D01386",
+      "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是黄文。",
+      "score": -17.4612,
+      "bm25": 0.9778,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+      "relation": "作者",
+      "object": "黄文",
+      "step": 0
+     },
+     {
+      "doc_id": "D01388",
+      "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是徐明。",
+      "score": -17.5852,
+      "bm25": 0.9855,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+      "relation": "作者",
+      "object": "徐明",
+      "step": 0
+     },
+     {
+      "doc_id": "D00148",
+      "text": "作者黄文的所属机构是中国科学技术大学。",
+      "score": -17.0326,
+      "bm25": 0.8904,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "黄文",
+      "relation": "所属机构",
+      "object": "中国科学技术大学",
+      "step": 1
+     },
+     {
+      "doc_id": "N00096",
+      "text": "作者黄文的所属机构是深圳大学。",
+      "score": -17.1156,
+      "bm25": 1.0,
+      "kept": true,
+      "is_noise": true,
+      "noise_type": "subject_swap",
+      "subject": "黄文",
+      "relation": "所属机构",
+      "object": "深圳大学",
+      "step": 1
+     }
+    ],
+    "n_candidates": 20,
+    "n_kept": 5,
+    "filtered": 15
+   },
+   "generation": {
+    "raw_text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是黄文。作者黄文的所属机构是中国科学技术大学。因此答案是「中国科学技术大学」。",
+    "raw_answer": "中国科学技术大学",
+    "final_text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是黄文。作者黄文的所属机构是中国科学技术大学。因此答案是「中国科学技术大学」。",
+    "hallucination_rate": 0.0,
+    "hallucination_injected": false,
+    "corruption_note": ""
+   },
+   "claims": [
+    {
+     "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是黄文。",
+     "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+     "relation": "作者",
+     "object": "黄文",
+     "corrupted": false,
+     "corruption": null,
+     "supported": true,
+     "hallucinated": false,
+     "grounded": true,
+     "kg_exact": true,
+     "evidence_score": 0.9136,
+     "evidence_doc": "D01386",
+     "evidence_exact": true
+    },
+    {
+     "text": "作者黄文的所属机构是中国科学技术大学。",
+     "subject": "黄文",
+     "relation": "所属机构",
+     "object": "中国科学技术大学",
+     "corrupted": false,
+     "corruption": null,
+     "supported": true,
+     "hallucinated": false,
+     "grounded": true,
+     "kg_exact": true,
+     "evidence_score": 0.9136,
+     "evidence_doc": "D00148",
+     "evidence_exact": true
+    }
+   ],
+   "repaired_claims": [
+    {
+     "subject": "融合强化学习的路径搜索系统设计与实现（No.143）",
+     "relation": "作者",
+     "object": "黄文",
+     "text": "《融合强化学习的路径搜索系统设计与实现（No.143）》的作者是黄文。"
+    },
+    {
+     "subject": "黄文",
+     "relation": "所属机构",
+     "object": "中国科学技术大学",
+     "text": "作者黄文的所属机构是中国科学技术大学。"
+    }
+   ],
+   "verification": {
+    "n_claims": 2,
+    "n_hallucinated": 0,
+    "n_grounded": 2,
+    "grounding_rate": 1.0,
+    "repaired": 0,
+    "unresolved": 0,
+    "repair_methods": [
+     "保留",
+     "保留"
+    ],
+    "repair_answer": "中国科学技术大学",
+    "kg_used": true
+   },
+   "timing": {
+    "search_ms": 0.831,
+    "evidence_ms": 18.77,
+    "verify_ms": 0.815,
+    "total_ms": 20.415
+   },
+   "trace": {
+    "expanded": [
+     {
+      "qid": "Q011",
+      "action": "expand",
+      "entity": "融合强化学习的路径搜索系统设计与实现（No.143）",
+      "type": "论文",
+      "depth": 0,
+      "g": 0,
+      "h": 3.5333,
+      "f": 3.5333,
+      "ml_p": 0.8504,
+      "llm_s": 0.0,
+      "path": []
+     },
+     {
+      "qid": "Q011",
+      "action": "expand",
+      "entity": "黄文",
+      "type": "作者",
+      "depth": 1,
+      "g": 1,
+      "h": 1.8649,
+      "f": 2.8649,
+      "ml_p": 0.9145,
+      "llm_s": 0.875,
+      "path": [
+       [
+        "作者",
+        "黄文"
+       ]
+      ]
+     },
+     {
+      "qid": "Q011",
+      "action": "expand",
+      "entity": "中国科学技术大学",
+      "type": "机构",
+      "depth": 2,
+      "g": 2,
+      "h": -1.4394,
+      "f": 0.5606,
+      "ml_p": 0.9304,
+      "llm_s": 0.8673,
+      "path": [
+       [
+        "作者",
+        "黄文"
+       ],
+       [
+        "所属机构",
+        "中国科学技术大学"
+       ]
+      ]
+     }
+    ],
+    "pruned": [
+     {
+      "entity": "黄文",
+      "depth": 1,
+      "source": "llm_soft",
+      "reason": "首跳受保护，原否决降级为软惩罚",
+      "conf": 0.604,
+      "path": [
+       [
+        "作者",
+        "黄文"
+       ]
+      ]
+     },
+     {
+      "entity": "徐明",
+      "depth": 1,
+      "source": "llm_soft",
+      "reason": "首跳受保护，原否决降级为软惩罚",
+      "conf": 0.836,
+      "path": [
+       [
+        "作者",
+        "徐明"
+       ]
+      ]
+     },
+     {
+      "entity": "曹超",
+      "depth": 1,
+      "source": "llm_soft",
+      "reason": "双检不一致，转为存疑分支（软惩罚）",
+      "conf": 0.936,
+      "path": [
+       [
+        "作者",
+        "曹超"
+       ]
+      ]
+     },
+     {
+      "entity": "面向实体对齐的因果推断模型（No.38）",
+      "depth": 2,
+      "source": "rule",
+      "rule": "E1",
+      "reason": "距答案仅约1.0跳，下一步必须走向机构，而候选是论文",
+      "path": [
+       [
+        "作者",
+        "黄文"
+       ],
+       [
+        "撰写",
+        "面向实体对齐的因果推断模型（No.38）"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     [
+      "作者",
+      "黄文"
+     ],
+     [
+      "所属机构",
+      "中国科学技术大学"
+     ]
+    ],
+    "pass_id": 0,
+    "expanded_count": 3
+   }
+  }
+ },
+ "factcheck_repair": {
+  "qid": "Q056",
+  "question": "机构上海交通大学所在的城市属于哪个国家？",
+  "gold": "中国",
+  "gold_path": [
+   [
+    "所在城市",
+    "上海"
+   ],
+   [
+    "位于国家",
+    "中国"
+   ]
+  ],
+  "pipeline": {
+   "question": "机构上海交通大学所在的城市属于哪个国家？",
+   "qid": "Q056",
+   "parsed": {
+    "start": "上海交通大学",
+    "start_type": "机构",
+    "answer_type": "国家",
+    "hops": 2,
+    "template": "机构→国家",
+    "unanswerable": false
+   },
+   "answer": "中国",
+   "search_answer": "中国",
+   "abstain": false,
+   "confidence": {
+    "calibrated": 0.9841,
+    "level": "高",
+    "llm_path_score": 0.625,
+    "evidence_support": 1.0
+   },
+   "search": {
+    "method": "Hybrid+Guard",
+    "found": true,
+    "path": [
+     [
+      "所在城市",
+      "上海"
+     ],
+     [
+      "位于国家",
+      "中国"
+     ]
+    ],
+    "path_entities": [
+     "上海交通大学",
+     "上海",
+     "中国"
+    ],
+    "expanded": 3,
+    "generated": 4,
+    "steps": 2,
+    "redundant_ratio": 0.0,
+    "elapsed_ms": 0.242,
+    "tool_expanded": "A* / 混合搜索",
+    "guard_enabled": true,
+    "search_eps": 0.0,
+    "stats": {
+     "quarantine_size": 0,
+     "replayed_edges": 0,
+     "llm_calls": 8,
+     "llm_veto": 0,
+     "llm_soft_veto": 2,
+     "llm_disagree": 0
+    }
+   },
+   "evidence": {
+    "steps": [
+     {
+      "step": 0,
+      "query": "机构上海交通大学所在的城市属于哪个国家？",
+      "current": "上海交通大学",
+      "candidates": [
+       {
+        "doc_id": "D00025",
+        "text": "机构上海交通大学所在的城市是上海。",
+        "score": -17.0512,
+        "bm25": 1.0,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "上海交通大学",
+        "relation": "所在城市",
+        "object": "上海"
+       },
+       {
+        "doc_id": "D00089",
+        "text": "机构上海交通大学的成员包括马艳。",
+        "score": -19.7505,
+        "bm25": 0.6831,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "上海交通大学",
+        "relation": "成员",
+        "object": "马艳"
+       },
+       {
+        "doc_id": "D00091",
+        "text": "机构上海交通大学的成员包括韩杰。",
+        "score": -19.783,
+        "bm25": 0.686,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "上海交通大学",
+        "relation": "成员",
+        "object": "韩杰"
+       },
+       {
+        "doc_id": "D00027",
+        "text": "机构同济大学所在的城市是上海。",
+        "score": -21.1703,
+        "bm25": 0.4645,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "同济大学",
+        "relation": "所在城市",
+        "object": "上海"
+       },
+       {
+        "doc_id": "D00026",
+        "text": "机构复旦大学所在的城市是上海。",
+        "score": -21.2429,
+        "bm25": 0.4708,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "复旦大学",
+        "relation": "所在城市",
+        "object": "上海"
+       },
+       {
+        "doc_id": "D00090",
+        "text": "作者韩杰的所属机构是上海交通大学。",
+        "score": -21.3294,
+        "bm25": 0.5274,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "韩杰",
+        "relation": "所属机构",
+        "object": "上海交通大学"
+       },
+       {
+        "doc_id": "D00088",
+        "text": "作者马艳的所属机构是上海交通大学。",
+        "score": -21.3675,
+        "bm25": 0.5307,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "马艳",
+        "relation": "所属机构",
+        "object": "上海交通大学"
+       },
+       {
+        "doc_id": "D00020",
+        "text": "机构北京大学所在的城市是北京。",
+        "score": -21.8726,
+        "bm25": 0.3926,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "北京大学",
+        "relation": "所在城市",
+        "object": "北京"
+       },
+       {
+        "doc_id": "N00088",
+        "text": "机构北京大学所在的城市是伦敦。",
+        "score": -21.9201,
+        "bm25": 0.3968,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "北京大学",
+        "relation": "所在城市",
+        "object": "伦敦"
+       },
+       {
+        "doc_id": "N00465",
+        "text": "论文《联邦学习驱动的推荐决策框架（No.80）》发表于ICML。作者马艳的所属机构是上海交通大学。",
+        "score": -26.6426,
+        "bm25": 0.3948,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "联邦学习驱动的推荐决策框架（No.80）",
+        "relation": "发表于",
+        "object": "ICML"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D00025",
+        "text": "机构上海交通大学所在的城市是上海。",
+        "subject": "上海交通大学",
+        "relation": "所在城市",
+        "object": "上海",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "上海交通大学",
+         "所在城市",
+         "上海"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 9
+     },
+     {
+      "step": 1,
+      "query": "上海 国家",
+      "current": "上海",
+      "candidates": [
+       {
+        "doc_id": "N00003",
+        "text": "城市上海位于美国。",
+        "score": -16.0997,
+        "bm25": 0.9269,
+        "kept": true,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "上海",
+        "relation": "位于国家",
+        "object": "美国"
+       },
+       {
+        "doc_id": "D00002",
+        "text": "城市上海位于中国。",
+        "score": -16.128,
+        "bm25": 0.9294,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "上海",
+        "relation": "位于国家",
+        "object": "中国"
+       },
+       {
+        "doc_id": "D00089",
+        "text": "机构上海交通大学的成员包括马艳。",
+        "score": -23.3155,
+        "bm25": 0.6573,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "上海交通大学",
+        "relation": "成员",
+        "object": "马艳"
+       },
+       {
+        "doc_id": "D00091",
+        "text": "机构上海交通大学的成员包括韩杰。",
+        "score": -23.3434,
+        "bm25": 0.6597,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "上海交通大学",
+        "relation": "成员",
+        "object": "韩杰"
+       },
+       {
+        "doc_id": "D00027",
+        "text": "机构同济大学所在的城市是上海。",
+        "score": -23.3626,
+        "bm25": 0.6924,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "同济大学",
+        "relation": "所在城市",
+        "object": "上海"
+       },
+       {
+        "doc_id": "D00090",
+        "text": "作者韩杰的所属机构是上海交通大学。",
+        "score": -23.403,
+        "bm25": 0.6458,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "韩杰",
+        "relation": "所属机构",
+        "object": "上海交通大学"
+       },
+       {
+        "doc_id": "D00088",
+        "text": "作者马艳的所属机构是上海交通大学。",
+        "score": -23.4507,
+        "bm25": 0.65,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "马艳",
+        "relation": "所属机构",
+        "object": "上海交通大学"
+       },
+       {
+        "doc_id": "D00026",
+        "text": "机构复旦大学所在的城市是上海。",
+        "score": -23.4853,
+        "bm25": 0.7031,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "复旦大学",
+        "relation": "所在城市",
+        "object": "上海"
+       },
+       {
+        "doc_id": "D00025",
+        "text": "机构上海交通大学所在的城市是上海。",
+        "score": -23.7883,
+        "bm25": 0.9443,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "上海交通大学",
+        "relation": "所在城市",
+        "object": "上海"
+       },
+       {
+        "doc_id": "N00465",
+        "text": "论文《联邦学习驱动的推荐决策框架（No.80）》发表于ICML。作者马艳的所属机构是上海交通大学。",
+        "score": -26.6785,
+        "bm25": 0.4782,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "联邦学习驱动的推荐决策框架（No.80）",
+        "relation": "发表于",
+        "object": "ICML"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "N00003",
+        "text": "城市上海位于美国。",
+        "subject": "上海",
+        "relation": "位于国家",
+        "object": "美国",
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "source_triple": null
+       },
+       {
+        "doc_id": "D00002",
+        "text": "城市上海位于中国。",
+        "subject": "上海",
+        "relation": "位于国家",
+        "object": "中国",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "上海",
+         "位于国家",
+         "中国"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 8
+     }
+    ],
+    "evidence": [
+     {
+      "doc_id": "D00025",
+      "text": "机构上海交通大学所在的城市是上海。",
+      "score": -17.0512,
+      "bm25": 1.0,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "上海交通大学",
+      "relation": "所在城市",
+      "object": "上海",
+      "step": 0
+     },
+     {
+      "doc_id": "N00003",
+      "text": "城市上海位于美国。",
+      "score": -16.0997,
+      "bm25": 0.9269,
+      "kept": true,
+      "is_noise": true,
+      "noise_type": "subject_swap",
+      "subject": "上海",
+      "relation": "位于国家",
+      "object": "美国",
+      "step": 1
+     },
+     {
+      "doc_id": "D00002",
+      "text": "城市上海位于中国。",
+      "score": -16.128,
+      "bm25": 0.9294,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "上海",
+      "relation": "位于国家",
+      "object": "中国",
+      "step": 1
+     }
+    ],
+    "n_candidates": 20,
+    "n_kept": 3,
+    "filtered": 17
+   },
+   "generation": {
+    "raw_text": "机构上海交通大学所在的城市是上海。城市上海位于美国。因此答案是「美国」。",
+    "raw_answer": "美国",
+    "final_text": "机构上海交通大学所在的城市是上海。城市上海位于中国。因此答案是「中国」。",
+    "hallucination_rate": 0.2,
+    "hallucination_injected": true,
+    "corruption_note": "宾语 中国→美国"
+   },
+   "claims": [
+    {
+     "text": "机构上海交通大学所在的城市是上海。",
+     "subject": "上海交通大学",
+     "relation": "所在城市",
+     "object": "上海",
+     "corrupted": false,
+     "corruption": null,
+     "supported": true,
+     "hallucinated": false,
+     "grounded": true,
+     "kg_exact": true,
+     "evidence_score": 0.9136,
+     "evidence_doc": "D00025",
+     "evidence_exact": true
+    },
+    {
+     "text": "城市上海位于美国。",
+     "subject": "上海",
+     "relation": "位于国家",
+     "object": "美国",
+     "corrupted": true,
+     "corruption": "object_swap",
+     "supported": false,
+     "hallucinated": true,
+     "grounded": true,
+     "kg_exact": false,
+     "evidence_score": 0.9136,
+     "evidence_doc": "N00003",
+     "evidence_exact": true
+    }
+   ],
+   "repaired_claims": [
+    {
+     "subject": "上海交通大学",
+     "relation": "所在城市",
+     "object": "上海",
+     "text": "机构上海交通大学所在的城市是上海。"
+    },
+    {
+     "subject": "上海",
+     "relation": "位于国家",
+     "object": "中国",
+     "text": "城市上海位于中国。",
+     "repaired": "object"
+    }
+   ],
+   "verification": {
+    "n_claims": 2,
+    "n_hallucinated": 1,
+    "n_grounded": 2,
+    "grounding_rate": 1.0,
+    "repaired": 1,
+    "unresolved": 0,
+    "repair_methods": [
+     "保留",
+     "KG补全(object)"
+    ],
+    "repair_answer": "中国",
+    "kg_used": true
+   },
+   "timing": {
+    "search_ms": 0.242,
+    "evidence_ms": 9.104,
+    "verify_ms": 1.202,
+    "total_ms": 10.548
+   },
+   "trace": null
+  }
+ }
+}

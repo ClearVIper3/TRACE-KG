@@ -1,0 +1,1437 @@
+{
+ "benchmark": {
+  "base_dev": 18,
+  "base_test": 36,
+  "novel_supp": 18,
+  "novel_test": 36
+ },
+ "base_ga_weights": {
+  "w_rem": 0.47622981884606125,
+  "w_type": 1.4422792688055814,
+  "w_rel": 0.0,
+  "w_deg": 0.0,
+  "w_depth": 0.3124656658723302
+ },
+ "base_classifier_train": {
+  "accuracy": 0.9981347633480998,
+  "precision": 0.8709677419354839,
+  "recall": 1.0,
+  "f1": 0.9310344827586207,
+  "confusion": {
+   "TP": 54,
+   "FP": 8,
+   "FN": 0,
+   "TN": 4227
+  }
+ },
+ "structural": {
+  "lam": 1.0,
+  "budget": 25,
+  "budgets": {
+   "25": [
+    {
+     "k": 0,
+     "n_seeds": 1,
+     "accuracy": 0.6666666666666666,
+     "accuracy_std": 0.0,
+     "avg_expanded": 13.666666666666666,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 2.0,
+     "redundant_ratio": 0.409380912297579
+    },
+    {
+     "k": 1,
+     "n_seeds": 5,
+     "accuracy": 0.6666666666666666,
+     "accuracy_std": 0.0,
+     "avg_expanded": 13.666666666666666,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 2.0,
+     "redundant_ratio": 0.4360475789642456
+    },
+    {
+     "k": 2,
+     "n_seeds": 5,
+     "accuracy": 1.0,
+     "accuracy_std": 0.0,
+     "avg_expanded": 10.277777777777779,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 3.3333333333333335,
+     "redundant_ratio": 0.43620909223979415
+    },
+    {
+     "k": 4,
+     "n_seeds": 5,
+     "accuracy": 1.0,
+     "accuracy_std": 0.0,
+     "avg_expanded": 10.277777777777779,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 3.3333333333333335,
+     "redundant_ratio": 0.43620909223979415
+    },
+    {
+     "k": 6,
+     "n_seeds": 1,
+     "accuracy": 1.0,
+     "accuracy_std": 0.0,
+     "avg_expanded": 10.277777777777779,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 3.3333333333333335,
+     "redundant_ratio": 0.4362090922397941
+    }
+   ],
+   "12": [
+    {
+     "k": 0,
+     "n_seeds": 1,
+     "accuracy": 0.6666666666666666,
+     "accuracy_std": 0.0,
+     "avg_expanded": 9.333333333333334,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 2.0,
+     "redundant_ratio": 0.4412327641494309
+    },
+    {
+     "k": 1,
+     "n_seeds": 5,
+     "accuracy": 0.6666666666666666,
+     "accuracy_std": 0.0,
+     "avg_expanded": 9.333333333333334,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 2.0,
+     "redundant_ratio": 0.4620660974827643
+    },
+    {
+     "k": 2,
+     "n_seeds": 5,
+     "accuracy": 0.7777777777777778,
+     "accuracy_std": 0.0,
+     "avg_expanded": 9.083333333333334,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 2.4444444444444446,
+     "redundant_ratio": 0.4490289802789803
+    },
+    {
+     "k": 4,
+     "n_seeds": 5,
+     "accuracy": 0.7777777777777778,
+     "accuracy_std": 0.0,
+     "avg_expanded": 9.083333333333334,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 2.4444444444444446,
+     "redundant_ratio": 0.4490289802789803
+    },
+    {
+     "k": 6,
+     "n_seeds": 1,
+     "accuracy": 0.7777777777777778,
+     "accuracy_std": 0.0,
+     "avg_expanded": 9.083333333333334,
+     "avg_expanded_std": 0.0,
+     "avg_steps": 2.4444444444444446,
+     "redundant_ratio": 0.44902898027898036
+    }
+   ]
+  },
+  "lambda_sweep": {
+   "0.5": {
+    "1": {
+     "accuracy": 1.0,
+     "avg_expanded": 10.277777777777779
+    },
+    "2": {
+     "accuracy": 1.0,
+     "avg_expanded": 10.277777777777779
+    },
+    "4": {
+     "accuracy": 1.0,
+     "avg_expanded": 10.277777777777779
+    }
+   },
+   "1.0": {
+    "1": {
+     "accuracy": 0.6666666666666666,
+     "avg_expanded": 13.666666666666666
+    },
+    "2": {
+     "accuracy": 1.0,
+     "avg_expanded": 10.277777777777779
+    },
+    "4": {
+     "accuracy": 1.0,
+     "avg_expanded": 10.277777777777779
+    }
+   },
+   "2.0": {
+    "1": {
+     "accuracy": 0.6666666666666666,
+     "avg_expanded": 13.666666666666666
+    },
+    "2": {
+     "accuracy": 0.6666666666666666,
+     "avg_expanded": 13.666666666666666
+    },
+    "4": {
+     "accuracy": 1.0,
+     "avg_expanded": 10.277777777777779
+    }
+   }
+  },
+  "hand_h": {
+   "n": 36,
+   "accuracy": 0.2777777777777778,
+   "avg_expanded": 22.916666666666668,
+   "avg_steps": 0.8333333333333334,
+   "redundant_ratio": 0.5298097739654758,
+   "by_template": {
+    "作者→国家": {
+     "n": 12,
+     "accuracy": 0.8333333333333334,
+     "avg_expanded": 18.75
+    },
+    "论文→国家": {
+     "n": 12,
+     "accuracy": 0.0,
+     "avg_expanded": 25.0
+    },
+    "论文→城市": {
+     "n": 12,
+     "accuracy": 0.0,
+     "avg_expanded": 25.0
+    }
+   }
+  },
+  "zero_shot": {
+   "n": 36,
+   "accuracy": 0.6666666666666666,
+   "avg_expanded": 13.666666666666666,
+   "avg_steps": 2.0,
+   "redundant_ratio": 0.409380912297579,
+   "by_template": {
+    "作者→国家": {
+     "n": 12,
+     "accuracy": 1.0,
+     "avg_expanded": 7.416666666666667
+    },
+    "论文→国家": {
+     "n": 12,
+     "accuracy": 0.0,
+     "avg_expanded": 25.0
+    },
+    "论文→城市": {
+     "n": 12,
+     "accuracy": 1.0,
+     "avg_expanded": 8.583333333333334
+    }
+   }
+  },
+  "zero_shot_tight": {
+   "n": 36,
+   "accuracy": 0.6666666666666666,
+   "avg_expanded": 9.333333333333334,
+   "avg_steps": 2.0,
+   "redundant_ratio": 0.4412327641494309,
+   "by_template": {
+    "作者→国家": {
+     "n": 12,
+     "accuracy": 1.0,
+     "avg_expanded": 7.416666666666667
+    },
+    "论文→国家": {
+     "n": 12,
+     "accuracy": 0.0,
+     "avg_expanded": 12.0
+    },
+    "论文→城市": {
+     "n": 12,
+     "accuracy": 1.0,
+     "avg_expanded": 8.583333333333334
+    }
+   }
+  },
+  "rows_k2": [
+   {
+    "qid": "NT061",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 9,
+    "steps": 3,
+    "redundant": 0.4444444444444444,
+    "answer": "武汉"
+   },
+   {
+    "qid": "NT062",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 7,
+    "steps": 3,
+    "redundant": 0.4285714285714286,
+    "answer": "深圳"
+   },
+   {
+    "qid": "NT063",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 9,
+    "steps": 3,
+    "redundant": 0.4444444444444444,
+    "answer": "北京"
+   },
+   {
+    "qid": "NT064",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 9,
+    "steps": 3,
+    "redundant": 0.4444444444444444,
+    "answer": "合肥"
+   },
+   {
+    "qid": "NT065",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 7,
+    "steps": 3,
+    "redundant": 0.2857142857142857,
+    "answer": "纽约"
+   },
+   {
+    "qid": "NT066",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 9,
+    "steps": 3,
+    "redundant": 0.4444444444444444,
+    "answer": "纽约"
+   },
+   {
+    "qid": "NT067",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 10,
+    "steps": 3,
+    "redundant": 0.4,
+    "answer": "洛杉矶"
+   },
+   {
+    "qid": "NT068",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 8,
+    "steps": 3,
+    "redundant": 0.5,
+    "answer": "南京"
+   },
+   {
+    "qid": "NT069",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 7,
+    "steps": 3,
+    "redundant": 0.4285714285714286,
+    "answer": "洛杉矶"
+   },
+   {
+    "qid": "NT070",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 10,
+    "steps": 3,
+    "redundant": 0.4,
+    "answer": "合肥"
+   },
+   {
+    "qid": "NT071",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 10,
+    "steps": 3,
+    "redundant": 0.4,
+    "answer": "深圳"
+   },
+   {
+    "qid": "NT072",
+    "template": "论文→城市",
+    "hops": 3,
+    "correct": true,
+    "expanded": 8,
+    "steps": 3,
+    "redundant": 0.375,
+    "answer": "杭州"
+   },
+   {
+    "qid": "NT101",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 7,
+    "steps": 3,
+    "redundant": 0.4285714285714286,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT102",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 11,
+    "steps": 3,
+    "redundant": 0.6363636363636364,
+    "answer": "美国"
+   },
+   {
+    "qid": "NT103",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 10,
+    "steps": 3,
+    "redundant": 0.6,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT104",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 5,
+    "steps": 3,
+    "redundant": 0.19999999999999996,
+    "answer": "美国"
+   },
+   {
+    "qid": "NT105",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 7,
+    "steps": 3,
+    "redundant": 0.4285714285714286,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT106",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 6,
+    "steps": 3,
+    "redundant": 0.33333333333333337,
+    "answer": "英国"
+   },
+   {
+    "qid": "NT107",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 8,
+    "steps": 3,
+    "redundant": 0.5,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT108",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 8,
+    "steps": 3,
+    "redundant": 0.5,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT109",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 8,
+    "steps": 3,
+    "redundant": 0.5,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT110",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 6,
+    "steps": 3,
+    "redundant": 0.33333333333333337,
+    "answer": "英国"
+   },
+   {
+    "qid": "NT111",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 7,
+    "steps": 3,
+    "redundant": 0.4285714285714286,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT112",
+    "template": "作者→国家",
+    "hops": 3,
+    "correct": true,
+    "expanded": 6,
+    "steps": 3,
+    "redundant": 0.33333333333333337,
+    "answer": "美国"
+   },
+   {
+    "qid": "NT141",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 12,
+    "steps": 4,
+    "redundant": 0.5833333333333333,
+    "answer": "美国"
+   },
+   {
+    "qid": "NT142",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 19,
+    "steps": 4,
+    "redundant": 0.6842105263157895,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT143",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 11,
+    "steps": 4,
+    "redundant": 0.2727272727272727,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT144",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 15,
+    "steps": 4,
+    "redundant": 0.2666666666666667,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT145",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 18,
+    "steps": 4,
+    "redundant": 0.33333333333333337,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT146",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 7,
+    "steps": 4,
+    "redundant": 0.2857142857142857,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT147",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 18,
+    "steps": 4,
+    "redundant": 0.6666666666666667,
+    "answer": "美国"
+   },
+   {
+    "qid": "NT148",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 18,
+    "steps": 4,
+    "redundant": 0.5555555555555556,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT149",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 20,
+    "steps": 4,
+    "redundant": 0.5,
+    "answer": "中国"
+   },
+   {
+    "qid": "NT150",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 9,
+    "steps": 4,
+    "redundant": 0.2222222222222222,
+    "answer": "英国"
+   },
+   {
+    "qid": "NT151",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 18,
+    "steps": 4,
+    "redundant": 0.5,
+    "answer": "美国"
+   },
+   {
+    "qid": "NT152",
+    "template": "论文→国家",
+    "hops": 4,
+    "correct": true,
+    "expanded": 13,
+    "steps": 4,
+    "redundant": 0.6153846153846154,
+    "answer": "中国"
+   }
+  ]
+ },
+ "feature": {
+  "base": {
+   "macro_f1": 0.37777777777777777,
+   "macro_recall": 0.2333333333333333,
+   "macro_precision": 1.0,
+   "per_template": {
+    "论文→城市": {
+     "precision": 1.0,
+     "recall": 0.25,
+     "f1": 0.4,
+     "n": 3803,
+     "n_pos": 48
+    },
+    "作者→国家": {
+     "precision": 1.0,
+     "recall": 0.25,
+     "f1": 0.4,
+     "n": 3120,
+     "n_pos": 48
+    },
+    "论文→国家": {
+     "precision": 1.0,
+     "recall": 0.2,
+     "f1": 0.33333333333333337,
+     "n": 3828,
+     "n_pos": 60
+    }
+   }
+  },
+  "adapt_curves": [
+   {
+    "k": 1,
+    "macro_f1": 0.7776141384388806,
+    "macro_f1_std": 0.0,
+    "macro_recall": 0.6666666666666666,
+    "macro_precision": 0.936936936936937
+   },
+   {
+    "k": 2,
+    "macro_f1": 0.8388913159555361,
+    "macro_f1_std": 0.0,
+    "macro_recall": 0.7888888888888888,
+    "macro_precision": 0.9066293183940243
+   },
+   {
+    "k": 4,
+    "macro_f1": 0.8315712829474298,
+    "macro_f1_std": 0.004613132925172193,
+    "macro_recall": 0.7333333333333334,
+    "macro_precision": 0.960846560846561
+   },
+   {
+    "k": 6,
+    "macro_f1": 0.8283093053735255,
+    "macro_f1_std": 0.0,
+    "macro_recall": 0.7333333333333334,
+    "macro_precision": 0.9523809523809524
+   }
+  ],
+  "lam": 0.1
+ },
+ "confidence": {
+  "regime": {
+   "eps": 0.2,
+   "budget": 25,
+   "n_dev": 48,
+   "n_test": 72,
+   "acc_dev": 0.5625,
+   "acc_test": 0.6527777777777778
+  },
+  "cv": {
+   "0.5": 0.0813237088185981,
+   "1.0": 0.08652447163838908,
+   "2.0": 0.10761667442408049,
+   "5.0": 0.14412166986021646,
+   "10.0": 0.1321662868301472
+  },
+  "best_reg": 0.5,
+  "curves": [
+   {
+    "k": 0,
+    "reg": 0.5,
+    "ece": 0.2612803167384895,
+    "ece_std": 0.0,
+    "brier": 0.13139023874884706,
+    "brier_std": 0.0,
+    "nll": 0.3929952142773814,
+    "auroc": 0.9795744680851064
+   },
+   {
+    "k": 1,
+    "reg": 0.5,
+    "ece": 0.1915082581810824,
+    "ece_std": 0.03577366680627912,
+    "brier": 0.08801214973436218,
+    "brier_std": 0.02232807383820173,
+    "nll": 0.29463767631415855,
+    "auroc": 0.9795744680851064
+   },
+   {
+    "k": 2,
+    "reg": 0.5,
+    "ece": 0.15790941691993537,
+    "ece_std": 0.02211009794730273,
+    "brier": 0.06993199555207255,
+    "brier_std": 0.010819794944004472,
+    "nll": 0.25094317109548026,
+    "auroc": 0.9795744680851064
+   },
+   {
+    "k": 4,
+    "reg": 0.5,
+    "ece": 0.14559182339968343,
+    "ece_std": 0.04142300123370849,
+    "brier": 0.06556970154356431,
+    "brier_std": 0.017860059732447215,
+    "nll": 0.23766387549679502,
+    "auroc": 0.9795744680851064
+   },
+   {
+    "k": 8,
+    "reg": 0.5,
+    "ece": 0.09566036834220189,
+    "ece_std": 0.025203797867129733,
+    "brier": 0.04570694300188106,
+    "brier_std": 0.006805725102522393,
+    "nll": 0.182252273811582,
+    "auroc": 0.9795744680851064
+   },
+   {
+    "k": 16,
+    "reg": 0.5,
+    "ece": 0.08185238083870461,
+    "ece_std": 0.02506759172737546,
+    "brier": 0.04104983704574085,
+    "brier_std": 0.007579342524653298,
+    "nll": 0.16732609902554552,
+    "auroc": 0.9795744680851064
+   },
+   {
+    "k": 32,
+    "reg": 0.5,
+    "ece": 0.060865825081263536,
+    "ece_std": 0.017240242730981067,
+    "brier": 0.03507211489643042,
+    "brier_std": 0.003161514594790015,
+    "nll": 0.1472377769641809,
+    "auroc": 0.9795744680851064
+   },
+   {
+    "k": 48,
+    "reg": 0.5,
+    "ece": 0.0508269882423132,
+    "ece_std": 0.0,
+    "brier": 0.032690607866685185,
+    "brier_std": 0.0,
+    "nll": 0.14076986605366895,
+    "auroc": 0.9795744680851064
+   }
+  ],
+  "raw": {
+   "ece": 0.2612803167384894,
+   "brier": 0.13139023874884706,
+   "nll": 0.3929952142773814,
+   "auroc": 0.9795744680851064,
+   "curve": [
+    {
+     "bin": 0,
+     "lo": 0.0,
+     "hi": 0.125,
+     "n": 23,
+     "acc": 0.0,
+     "conf": 0.0
+    },
+    {
+     "bin": 2,
+     "lo": 0.25,
+     "hi": 0.375,
+     "n": 3,
+     "acc": 1.0,
+     "conf": 0.3117356558953974
+    },
+    {
+     "bin": 3,
+     "lo": 0.375,
+     "hi": 0.5,
+     "n": 7,
+     "acc": 1.0,
+     "conf": 0.46279716890575273
+    },
+    {
+     "bin": 4,
+     "lo": 0.5,
+     "hi": 0.625,
+     "n": 14,
+     "acc": 0.8571428571428571,
+     "conf": 0.5750330823110776
+    },
+    {
+     "bin": 5,
+     "lo": 0.625,
+     "hi": 0.75,
+     "n": 25,
+     "acc": 1.0,
+     "conf": 0.6385026756978885
+    }
+   ],
+   "risk_coverage": [
+    {
+     "coverage": 0.1,
+     "n": 7,
+     "accuracy": 1.0,
+     "threshold": 0.65625
+    },
+    {
+     "coverage": 0.2,
+     "n": 14,
+     "accuracy": 1.0,
+     "threshold": 0.625
+    },
+    {
+     "coverage": 0.3,
+     "n": 22,
+     "accuracy": 1.0,
+     "threshold": 0.625
+    },
+    {
+     "coverage": 0.4,
+     "n": 29,
+     "accuracy": 1.0,
+     "threshold": 0.5875047474733213
+    },
+    {
+     "coverage": 0.5,
+     "n": 36,
+     "accuracy": 0.9722222222222222,
+     "threshold": 0.55
+    },
+    {
+     "coverage": 0.6,
+     "n": 43,
+     "accuracy": 0.9534883720930233,
+     "threshold": 0.47557223271832183
+    },
+    {
+     "coverage": 0.7,
+     "n": 50,
+     "accuracy": 0.94,
+     "threshold": 0.0
+    },
+    {
+     "coverage": 0.8,
+     "n": 58,
+     "accuracy": 0.8103448275862069,
+     "threshold": 0.0
+    },
+    {
+     "coverage": 0.9,
+     "n": 65,
+     "accuracy": 0.7230769230769231,
+     "threshold": 0.0
+    },
+    {
+     "coverage": 1.0,
+     "n": 72,
+     "accuracy": 0.6527777777777778,
+     "threshold": 0.0
+    }
+   ]
+  },
+  "calibrated_k16": {
+   "ece": 0.048351717997353286,
+   "brier": 0.0341191601656856,
+   "nll": 0.14091615866083693,
+   "auroc": 0.9795744680851064,
+   "curve": [
+    {
+     "bin": 0,
+     "lo": 0.0,
+     "hi": 0.125,
+     "n": 23,
+     "acc": 0.0,
+     "conf": 4.133492456538476e-06
+    },
+    {
+     "bin": 4,
+     "lo": 0.5,
+     "hi": 0.625,
+     "n": 1,
+     "acc": 1.0,
+     "conf": 0.584787720864468
+    },
+    {
+     "bin": 5,
+     "lo": 0.625,
+     "hi": 0.75,
+     "n": 2,
+     "acc": 1.0,
+     "conf": 0.6505185716822643
+    },
+    {
+     "bin": 6,
+     "lo": 0.75,
+     "hi": 0.875,
+     "n": 8,
+     "acc": 1.0,
+     "conf": 0.8252435924651736
+    },
+    {
+     "bin": 7,
+     "lo": 0.875,
+     "hi": 1.0,
+     "n": 38,
+     "acc": 0.9473684210526315,
+     "conf": 0.9218683623833336
+    }
+   ],
+   "risk_coverage": [
+    {
+     "coverage": 0.1,
+     "n": 7,
+     "accuracy": 1.0,
+     "threshold": 0.9393280190774222
+    },
+    {
+     "coverage": 0.2,
+     "n": 14,
+     "accuracy": 1.0,
+     "threshold": 0.9262967551005087
+    },
+    {
+     "coverage": 0.3,
+     "n": 22,
+     "accuracy": 1.0,
+     "threshold": 0.9262967551005087
+    },
+    {
+     "coverage": 0.4,
+     "n": 29,
+     "accuracy": 1.0,
+     "threshold": 0.9080292456107604
+    },
+    {
+     "coverage": 0.5,
+     "n": 36,
+     "accuracy": 0.9722222222222222,
+     "threshold": 0.8864396166236604
+    },
+    {
+     "coverage": 0.6,
+     "n": 43,
+     "accuracy": 0.9534883720930233,
+     "threshold": 0.8315381593601971
+    },
+    {
+     "coverage": 0.7,
+     "n": 50,
+     "accuracy": 0.94,
+     "threshold": 4.1334924565384775e-06
+    },
+    {
+     "coverage": 0.8,
+     "n": 58,
+     "accuracy": 0.8103448275862069,
+     "threshold": 4.1334924565384775e-06
+    },
+    {
+     "coverage": 0.9,
+     "n": 65,
+     "accuracy": 0.7230769230769231,
+     "threshold": 4.1334924565384775e-06
+    },
+    {
+     "coverage": 1.0,
+     "n": 72,
+     "accuracy": 0.6527777777777778,
+     "threshold": 4.1334924565384775e-06
+    }
+   ],
+   "a": 1.5355858693267852,
+   "b": 1.7467312169194853,
+   "thresholds": {
+    "p>=0.5 coverage": 0.6805555555555556,
+    "p>=0.7 coverage": 0.6388888888888888,
+    "p>=0.7 selective_acc": 0.9565217391304348
+   }
+  },
+  "rows": [
+   {
+    "qid": "Q003",
+    "correct": true,
+    "raw_conf": 0.32519865538424414,
+    "cal_conf": 0.6515322065740615
+   },
+   {
+    "qid": "Q007",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q008",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q009",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q010",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q011",
+    "correct": false,
+    "raw_conf": 0.55,
+    "cal_conf": 0.8864396166236604
+   },
+   {
+    "qid": "Q013",
+    "correct": true,
+    "raw_conf": 0.6142108007910076,
+    "cal_conf": 0.9213513477275936
+   },
+   {
+    "qid": "Q015",
+    "correct": false,
+    "raw_conf": 0.55,
+    "cal_conf": 0.8864396166236604
+   },
+   {
+    "qid": "Q017",
+    "correct": true,
+    "raw_conf": 0.6440258808156758,
+    "cal_conf": 0.9344503560809833
+   },
+   {
+    "qid": "Q018",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q019",
+    "correct": true,
+    "raw_conf": 0.5258545661925148,
+    "cal_conf": 0.8705331089721844
+   },
+   {
+    "qid": "Q020",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q021",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q022",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q024",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q026",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q029",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q030",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q032",
+    "correct": true,
+    "raw_conf": 0.2860826832756462,
+    "cal_conf": 0.584787720864468
+   },
+   {
+    "qid": "Q033",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q034",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q035",
+    "correct": true,
+    "raw_conf": 0.6211557086564238,
+    "cal_conf": 0.9245621855567437
+   },
+   {
+    "qid": "Q036",
+    "correct": true,
+    "raw_conf": 0.49366205748363656,
+    "cal_conf": 0.846550626947546
+   },
+   {
+    "qid": "Q040",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q041",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q042",
+    "correct": true,
+    "raw_conf": 0.5606527411341159,
+    "cal_conf": 0.8929395111876909
+   },
+   {
+    "qid": "Q045",
+    "correct": true,
+    "raw_conf": 0.3239256290263019,
+    "cal_conf": 0.6495049367904672
+   },
+   {
+    "qid": "Q047",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q048",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q049",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q050",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q051",
+    "correct": true,
+    "raw_conf": 0.625,
+    "cal_conf": 0.9262967551005087
+   },
+   {
+    "qid": "Q055",
+    "correct": true,
+    "raw_conf": 0.4769809507850476,
+    "cal_conf": 0.8327495141782146
+   },
+   {
+    "qid": "Q056",
+    "correct": true,
+    "raw_conf": 0.5732997020847606,
+    "cal_conf": 0.9002702324789997
+   },
+   {
+    "qid": "Q057",
+    "correct": true,
+    "raw_conf": 0.41805808495969327,
+    "cal_conf": 0.7753613023511562
+   },
+   {
+    "qid": "Q059",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q061",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q062",
+    "correct": true,
+    "raw_conf": 0.65625,
+    "cal_conf": 0.9393280190774222
+   },
+   {
+    "qid": "Q063",
+    "correct": true,
+    "raw_conf": 0.5735771989411312,
+    "cal_conf": 0.9004265323187371
+   },
+   {
+    "qid": "Q064",
+    "correct": true,
+    "raw_conf": 0.65625,
+    "cal_conf": 0.9393280190774222
+   },
+   {
+    "qid": "Q065",
+    "correct": true,
+    "raw_conf": 0.58182424364943,
+    "cal_conf": 0.9049850299236402
+   },
+   {
+    "qid": "Q067",
+    "correct": true,
+    "raw_conf": 0.6367591485663607,
+    "cal_conf": 0.9314190519641202
+   },
+   {
+    "qid": "Q071",
+    "correct": true,
+    "raw_conf": 0.65625,
+    "cal_conf": 0.9393280190774222
+   },
+   {
+    "qid": "Q073",
+    "correct": true,
+    "raw_conf": 0.65625,
+    "cal_conf": 0.9393280190774222
+   },
+   {
+    "qid": "Q074",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q076",
+    "correct": true,
+    "raw_conf": 0.4398841454444372,
+    "cal_conf": 0.7982969588015654
+   },
+   {
+    "qid": "Q078",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q080",
+    "correct": true,
+    "raw_conf": 0.65625,
+    "cal_conf": 0.9393280190774222
+   },
+   {
+    "qid": "Q081",
+    "correct": true,
+    "raw_conf": 0.44277092075160474,
+    "cal_conf": 0.8011764278646876
+   },
+   {
+    "qid": "Q082",
+    "correct": true,
+    "raw_conf": 0.6393220699007746,
+    "cal_conf": 0.9324996384309517
+   },
+   {
+    "qid": "Q083",
+    "correct": true,
+    "raw_conf": 0.47557223271832183,
+    "cal_conf": 0.8315381593601971
+   },
+   {
+    "qid": "Q084",
+    "correct": true,
+    "raw_conf": 0.65625,
+    "cal_conf": 0.9393280190774222
+   },
+   {
+    "qid": "Q085",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q086",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q087",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q089",
+    "correct": true,
+    "raw_conf": 0.5393164511665046,
+    "cal_conf": 0.8796082841284932
+   },
+   {
+    "qid": "Q091",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q096",
+    "correct": true,
+    "raw_conf": 0.5634964903057695,
+    "cal_conf": 0.8946237184326109
+   },
+   {
+    "qid": "Q099",
+    "correct": true,
+    "raw_conf": 0.65625,
+    "cal_conf": 0.9393280190774222
+   },
+   {
+    "qid": "Q100",
+    "correct": true,
+    "raw_conf": 0.65625,
+    "cal_conf": 0.9393280190774222
+   },
+   {
+    "qid": "Q101",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q102",
+    "correct": true,
+    "raw_conf": 0.6233333333333333,
+    "cal_conf": 0.9255484399506222
+   },
+   {
+    "qid": "Q104",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q105",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q107",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q111",
+    "correct": true,
+    "raw_conf": 0.667459793164402,
+    "cal_conf": 0.9435664053319984
+   },
+   {
+    "qid": "Q112",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q114",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q115",
+    "correct": true,
+    "raw_conf": 0.5875047474733213,
+    "cal_conf": 0.9080292456107604
+   },
+   {
+    "qid": "Q116",
+    "correct": false,
+    "raw_conf": 0.0,
+    "cal_conf": 4.1334924565384775e-06
+   },
+   {
+    "qid": "Q117",
+    "correct": true,
+    "raw_conf": 0.4926517901975284,
+    "cal_conf": 0.8457426412458385
+   },
+   {
+    "qid": "Q118",
+    "correct": true,
+    "raw_conf": 0.5862371686267756,
+    "cal_conf": 0.907356589269417
+   }
+  ]
+ }
+}

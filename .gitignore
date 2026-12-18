@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+# macOS
+.DS_Store
+# IDE
+.idea/
+.vscode/
+# 临时文件
+*.log
+*.tmp
+data/.cache/

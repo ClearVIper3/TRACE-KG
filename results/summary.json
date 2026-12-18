@@ -1,0 +1,3317 @@
+{
+ "meta": {
+  "title": "TRACE-KG：面向知识图谱多跳推理的可信混合搜索框架",
+  "subtitle": "结构引导 · 小样本校准 · 对比式证据增强",
+  "generated_at": "2026-12-18 16:34",
+  "system": "离线可复现（Mock LLM 模拟器；支持 OpenAI 兼容接口）",
+  "github": "https://github.com/ClearViper3/TRACE-KG"
+ },
+ "graph": {
+  "entities": 372,
+  "triples": 2116,
+  "relations": 11
+ },
+ "qa": {
+  "total": 120,
+  "dev": 48,
+  "test": 72,
+  "by_hop": {
+   "2": 60,
+   "3": 40,
+   "4": 20
+  }
+ },
+ "main": {
+  "budget": 25,
+  "methods": [
+   {
+    "method": "BFS",
+    "accuracy": 0.5972222222222222,
+    "avg_expanded": 15.125,
+    "avg_steps": 1.2916666666666667,
+    "redundant_ratio": 0.5244408222043028,
+    "avg_ms": 0.08019105555556738,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 1.0,
+      "avg_expanded": 6.694444444444445
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 0.2916666666666667,
+      "avg_expanded": 22.833333333333332
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 0.0,
+      "avg_expanded": 25.0
+     }
+    }
+   },
+   {
+    "method": "A*(无启发)",
+    "accuracy": 0.5972222222222222,
+    "avg_expanded": 15.125,
+    "avg_steps": 1.2916666666666667,
+    "redundant_ratio": 0.5244408222043028,
+    "avg_ms": 0.13052551388890535,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 1.0,
+      "avg_expanded": 6.694444444444445
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 0.2916666666666667,
+      "avg_expanded": 22.833333333333332
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 0.0,
+      "avg_expanded": 25.0
+     }
+    }
+   },
+   {
+    "method": "A*(手写h)",
+    "accuracy": 0.5972222222222222,
+    "avg_expanded": 15.125,
+    "avg_steps": 1.2916666666666667,
+    "redundant_ratio": 0.5244408222043028,
+    "avg_ms": 0.13146929166667365,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 1.0,
+      "avg_expanded": 6.694444444444445
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 0.2916666666666667,
+      "avg_expanded": 22.833333333333332
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 0.0,
+      "avg_expanded": 25.0
+     }
+    }
+   },
+   {
+    "method": "A*(GA优化h)",
+    "accuracy": 1.0,
+    "avg_expanded": 4.0,
+    "avg_steps": 2.6666666666666665,
+    "redundant_ratio": 0.0476190476190476,
+    "avg_ms": 0.03075861111110418,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 1.0,
+      "avg_expanded": 3.0
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 1.0,
+      "avg_expanded": 4.0
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 1.0,
+      "avg_expanded": 7.0
+     }
+    }
+   },
+   {
+    "method": "MCTS",
+    "accuracy": 0.5694444444444444,
+    "avg_expanded": 22.166666666666668,
+    "avg_steps": 1.7222222222222223,
+    "redundant_ratio": 0.6160206838920607,
+    "avg_ms": 0.17409668055554722,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 0.8055555555555556,
+      "avg_expanded": 19.833333333333332
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 0.4166666666666667,
+      "avg_expanded": 24.25
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 0.16666666666666666,
+      "avg_expanded": 25.0
+     }
+    }
+   },
+   {
+    "method": "A*(无启发)+LLM",
+    "accuracy": 0.8333333333333334,
+    "avg_expanded": 8.347222222222221,
+    "avg_steps": 2.0,
+    "redundant_ratio": 0.15380425130425132,
+    "avg_ms": 0.5983321111111334,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 1.0,
+      "avg_expanded": 3.3055555555555554
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 1.0,
+      "avg_expanded": 7.583333333333333
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 0.0,
+      "avg_expanded": 25.0
+     }
+    }
+   },
+   {
+    "method": "A*(GA h)+LLM",
+    "accuracy": 1.0,
+    "avg_expanded": 4.0,
+    "avg_steps": 2.6666666666666665,
+    "redundant_ratio": 0.0476190476190476,
+    "avg_ms": 0.19109368055554732,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 1.0,
+      "avg_expanded": 3.0
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 1.0,
+      "avg_expanded": 4.0
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 1.0,
+      "avg_expanded": 7.0
+     }
+    }
+   },
+   {
+    "method": "Hybrid",
+    "accuracy": 1.0,
+    "avg_expanded": 4.0,
+    "avg_steps": 2.6666666666666665,
+    "redundant_ratio": 0.0476190476190476,
+    "avg_ms": 0.19368344444443192,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 1.0,
+      "avg_expanded": 3.0
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 1.0,
+      "avg_expanded": 4.0
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 1.0,
+      "avg_expanded": 7.0
+     }
+    }
+   },
+   {
+    "method": "Hybrid(无启发)",
+    "accuracy": 1.0,
+    "avg_expanded": 5.861111111111111,
+    "avg_steps": 2.6666666666666665,
+    "redundant_ratio": 0.07258146945646948,
+    "avg_ms": 0.2794508611111134,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 1.0,
+      "avg_expanded": 3.3055555555555554
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 1.0,
+      "avg_expanded": 5.5
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 1.0,
+      "avg_expanded": 14.25
+     }
+    }
+   },
+   {
+    "method": "TRACE-KG(全流水线)",
+    "accuracy": 1.0,
+    "avg_expanded": 4.0,
+    "avg_steps": 2.6666666666666665,
+    "redundant_ratio": 0.04761666666666666,
+    "avg_ms": 16.746875000000003,
+    "by_hop": {
+     "2": {
+      "n": 36,
+      "accuracy": 1.0,
+      "avg_expanded": 3.0
+     },
+     "3": {
+      "n": 24,
+      "accuracy": 1.0,
+      "avg_expanded": 4.0
+     },
+     "4": {
+      "n": 12,
+      "accuracy": 1.0,
+      "avg_expanded": 7.0
+     }
+    }
+   }
+  ],
+  "full_pipeline": {
+   "n": 72,
+   "accuracy": 1.0,
+   "search_accuracy": 1.0,
+   "avg_expanded": 4.0,
+   "avg_steps": 2.6666666666666665,
+   "redundant_ratio": 0.04761666666666666,
+   "avg_ms": 16.746875000000003,
+   "avg_search_ms": 0.39609722222222216,
+   "avg_evidence_ms": 15.41673611111111,
+   "avg_verify_ms": 0.9340416666666668,
+   "avg_grounding": 0.938661111111111,
+   "avg_confidence": 0.9734611111111116,
+   "abstain_rate": 0.0,
+   "by_hop": {
+    "2": {
+     "n": 36,
+     "accuracy": 1.0,
+     "avg_expanded": 3.0
+    },
+    "3": {
+     "n": 24,
+     "accuracy": 1.0,
+     "avg_expanded": 4.0
+    },
+    "4": {
+     "n": 12,
+     "accuracy": 1.0,
+     "avg_expanded": 7.0
+    }
+   }
+  },
+  "ga": {
+   "best_weights": {
+    "w_rem": 1.127533881506315,
+    "w_type": 0.681280354480007,
+    "w_rel": 0.46474460736366924,
+    "w_deg": 0.062451781388347095,
+    "w_depth": 0.0
+   },
+   "hand_weights": {
+    "w_rem": 0.0,
+    "w_type": 1.0,
+    "w_rel": 0.0,
+    "w_deg": 0.0,
+    "w_depth": 0.0
+   },
+   "history": [
+    {
+     "gen": 0,
+     "best_fitness": 995.6666666666666,
+     "mean_fitness": 827.1345486111109,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.333333333333333
+    },
+    {
+     "gen": 1,
+     "best_fitness": 995.9166666666666,
+     "mean_fitness": 945.7491319444442,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.083333333333333
+    },
+    {
+     "gen": 2,
+     "best_fitness": 996.0,
+     "mean_fitness": 988.5390624999995,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 3,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.8038194444448,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 4,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.8784722222223,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 5,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9713541666666,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 6,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9730902777778,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 7,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9366319444447,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 8,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9487847222222,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 9,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9835069444443,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 10,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9730902777778,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 11,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9861111111112,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 12,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9835069444443,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 13,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9947916666666,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 14,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9756944444443,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 15,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9861111111112,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 16,
+     "best_fitness": 996.0,
+     "mean_fitness": 996.0,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 17,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9626736111112,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 18,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9852430555557,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 19,
+     "best_fitness": 996.0,
+     "mean_fitness": 996.0,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 20,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9678819444445,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 21,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9635416666669,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 22,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9496527777778,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 23,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9947916666666,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    },
+    {
+     "gen": 24,
+     "best_fitness": 996.0,
+     "mean_fitness": 995.9609375,
+     "best_accuracy": 1.0,
+     "best_expanded": 4.0
+    }
+   ],
+   "gain": {
+    "hand_dev": {
+     "accuracy": 0.6458333333333334,
+     "avg_expanded": 14.625,
+     "avg_steps": 1.4375,
+     "fitness": 631.2083333333334
+    },
+    "hand_test": {
+     "accuracy": 0.5972222222222222,
+     "avg_expanded": 15.125,
+     "avg_steps": 1.2916666666666667,
+     "fitness": 582.0972222222222
+    },
+    "ga_dev": {
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "avg_steps": 2.6666666666666665,
+     "fitness": 996.0
+    },
+    "ga_test": {
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "avg_steps": 2.6666666666666665,
+     "fitness": 996.0
+    }
+   },
+   "small_sample": {
+    "n_train": 12,
+    "weights": {
+     "w_rem": 0.47622981884606125,
+     "w_type": 1.4422792688055814,
+     "w_rel": 0.0,
+     "w_deg": 0.0,
+     "w_depth": 0.3124656658723302
+    },
+    "dev_acc": 1.0,
+    "test_acc": 0.8333333333333334
+   }
+  },
+  "ml": {
+   "train": {
+    "accuracy": 0.9944370445819948,
+    "precision": 0.8106508875739645,
+    "recall": 0.7784090909090909,
+    "f1": 0.7942028985507247,
+    "confusion": {
+     "TP": 137,
+     "FP": 32,
+     "FN": 39,
+     "TN": 12555
+    }
+   },
+   "test": {
+    "accuracy": 0.9946362547518617,
+    "precision": 0.8132295719844358,
+    "recall": 0.7916666666666666,
+    "f1": 0.802303262955854,
+    "confusion": {
+     "TP": 209,
+     "FP": 48,
+     "FN": 55,
+     "TN": 18891
+    }
+   },
+   "weights": {
+    "type_match": 0.42259072575484613,
+    "rem": -0.5499412722800882,
+    "rel_prior": -0.08897493039878661,
+    "deg": -0.86307330241127,
+    "depth_ratio": -1.5487012910323301,
+    "llm_score": 0.0,
+    "is_pred": 0.39264509638478523
+   },
+   "n_samples": 12763,
+   "n_pos": 176
+  },
+  "rules": {
+   "检查次数": 3298,
+   "E1拦截": 267,
+   "E2拦截": 1544,
+   "E3拦截": 0,
+   "E4拦截": 108
+  }
+ },
+ "guard": {
+  "eps_list": [
+   0.0,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.4
+  ],
+  "variants": {
+   "Hybrid(无护栏)": [
+    {
+     "eps": 0.0,
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 189,
+      "soft_veto": 0,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 0
+     }
+    },
+    {
+     "eps": 0.05,
+     "accuracy": 0.9444444444444444,
+     "avg_expanded": 4.236111111111111,
+     "none_rate": 0.05555555555555555,
+     "stats": {
+      "llm_veto": 195,
+      "soft_veto": 0,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 62
+     }
+    },
+    {
+     "eps": 0.1,
+     "accuracy": 0.8472222222222222,
+     "avg_expanded": 4.638888888888889,
+     "none_rate": 0.1527777777777778,
+     "stats": {
+      "llm_veto": 217,
+      "soft_veto": 0,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 116
+     }
+    },
+    {
+     "eps": 0.2,
+     "accuracy": 0.6527777777777778,
+     "avg_expanded": 5.069444444444445,
+     "none_rate": 0.3194444444444444,
+     "stats": {
+      "llm_veto": 283,
+      "soft_veto": 0,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 259
+     }
+    },
+    {
+     "eps": 0.3,
+     "accuracy": 0.5,
+     "avg_expanded": 5.652777777777778,
+     "none_rate": 0.4583333333333333,
+     "stats": {
+      "llm_veto": 394,
+      "soft_veto": 0,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 447
+     }
+    },
+    {
+     "eps": 0.4,
+     "accuracy": 0.3888888888888889,
+     "avg_expanded": 5.958333333333333,
+     "none_rate": 0.5694444444444444,
+     "stats": {
+      "llm_veto": 408,
+      "soft_veto": 0,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 569
+     }
+    }
+   ],
+   "+权限保护": [
+    {
+     "eps": 0.0,
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 47,
+      "soft_veto": 142,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 0
+     }
+    },
+    {
+     "eps": 0.05,
+     "accuracy": 0.9722222222222222,
+     "avg_expanded": 4.236111111111111,
+     "none_rate": 0.027777777777777776,
+     "stats": {
+      "llm_veto": 48,
+      "soft_veto": 143,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 69
+     }
+    },
+    {
+     "eps": 0.1,
+     "accuracy": 0.9444444444444444,
+     "avg_expanded": 4.513888888888889,
+     "none_rate": 0.05555555555555555,
+     "stats": {
+      "llm_veto": 59,
+      "soft_veto": 151,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 132
+     }
+    },
+    {
+     "eps": 0.2,
+     "accuracy": 0.875,
+     "avg_expanded": 4.902777777777778,
+     "none_rate": 0.125,
+     "stats": {
+      "llm_veto": 87,
+      "soft_veto": 164,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 264
+     }
+    },
+    {
+     "eps": 0.3,
+     "accuracy": 0.8472222222222222,
+     "avg_expanded": 5.25,
+     "none_rate": 0.1527777777777778,
+     "stats": {
+      "llm_veto": 126,
+      "soft_veto": 177,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 420
+     }
+    },
+    {
+     "eps": 0.4,
+     "accuracy": 0.8055555555555556,
+     "avg_expanded": 5.416666666666667,
+     "none_rate": 0.19444444444444445,
+     "stats": {
+      "llm_veto": 153,
+      "soft_veto": 179,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 556
+     }
+    }
+   ],
+   "+双重校验": [
+    {
+     "eps": 0.0,
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 47,
+      "soft_veto": 142,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 0
+     }
+    },
+    {
+     "eps": 0.05,
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 43,
+      "soft_veto": 178,
+      "disagree": 54,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 111
+     }
+    },
+    {
+     "eps": 0.1,
+     "accuracy": 1.0,
+     "avg_expanded": 4.041666666666667,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 40,
+      "soft_veto": 226,
+      "disagree": 110,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 236
+     }
+    },
+    {
+     "eps": 0.2,
+     "accuracy": 0.9722222222222222,
+     "avg_expanded": 4.236111111111111,
+     "none_rate": 0.027777777777777776,
+     "stats": {
+      "llm_veto": 39,
+      "soft_veto": 290,
+      "disagree": 184,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 494
+     }
+    },
+    {
+     "eps": 0.3,
+     "accuracy": 0.9722222222222222,
+     "avg_expanded": 4.402777777777778,
+     "none_rate": 0.027777777777777776,
+     "stats": {
+      "llm_veto": 47,
+      "soft_veto": 369,
+      "disagree": 273,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 815
+     }
+    },
+    {
+     "eps": 0.4,
+     "accuracy": 0.9166666666666666,
+     "avg_expanded": 4.805555555555555,
+     "none_rate": 0.08333333333333333,
+     "stats": {
+      "llm_veto": 70,
+      "soft_veto": 420,
+      "disagree": 327,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 1091
+     }
+    }
+   ],
+   "+置信分级": [
+    {
+     "eps": 0.0,
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 0,
+      "soft_veto": 189,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 0
+     }
+    },
+    {
+     "eps": 0.05,
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 0,
+      "soft_veto": 221,
+      "disagree": 54,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 115
+     }
+    },
+    {
+     "eps": 0.1,
+     "accuracy": 1.0,
+     "avg_expanded": 4.041666666666667,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 0,
+      "soft_veto": 266,
+      "disagree": 110,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 243
+     }
+    },
+    {
+     "eps": 0.2,
+     "accuracy": 0.9861111111111112,
+     "avg_expanded": 4.180555555555555,
+     "none_rate": 0.013888888888888888,
+     "stats": {
+      "llm_veto": 3,
+      "soft_veto": 327,
+      "disagree": 183,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 505
+     }
+    },
+    {
+     "eps": 0.3,
+     "accuracy": 0.9722222222222222,
+     "avg_expanded": 4.416666666666667,
+     "none_rate": 0.027777777777777776,
+     "stats": {
+      "llm_veto": 12,
+      "soft_veto": 403,
+      "disagree": 270,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 833
+     }
+    },
+    {
+     "eps": 0.4,
+     "accuracy": 0.9444444444444444,
+     "avg_expanded": 4.638888888888889,
+     "none_rate": 0.05555555555555555,
+     "stats": {
+      "llm_veto": 18,
+      "soft_veto": 455,
+      "disagree": 318,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 1093
+     }
+    }
+   ],
+   "TRACE-KG Guard": [
+    {
+     "eps": 0.0,
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 0,
+      "soft_veto": 189,
+      "disagree": 0,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 0
+     }
+    },
+    {
+     "eps": 0.05,
+     "accuracy": 1.0,
+     "avg_expanded": 4.0,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 0,
+      "soft_veto": 221,
+      "disagree": 54,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 115
+     }
+    },
+    {
+     "eps": 0.1,
+     "accuracy": 1.0,
+     "avg_expanded": 4.041666666666667,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 0,
+      "soft_veto": 266,
+      "disagree": 110,
+      "replay_used": 0,
+      "replayed_edges": 0,
+      "injected": 243
+     }
+    },
+    {
+     "eps": 0.2,
+     "accuracy": 1.0,
+     "avg_expanded": 4.236111111111111,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 3,
+      "soft_veto": 327,
+      "disagree": 183,
+      "replay_used": 1,
+      "replayed_edges": 1,
+      "injected": 505
+     }
+    },
+    {
+     "eps": 0.3,
+     "accuracy": 1.0,
+     "avg_expanded": 4.527777777777778,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 12,
+      "soft_veto": 404,
+      "disagree": 271,
+      "replay_used": 2,
+      "replayed_edges": 2,
+      "injected": 835
+     }
+    },
+    {
+     "eps": 0.4,
+     "accuracy": 1.0,
+     "avg_expanded": 4.902777777777778,
+     "none_rate": 0.0,
+     "stats": {
+      "llm_veto": 18,
+      "soft_veto": 458,
+      "disagree": 321,
+      "replay_used": 4,
+      "replayed_edges": 5,
+      "injected": 1103
+     }
+    }
+   ]
+  },
+  "rescued_count": 25
+ },
+ "fewshot": {
+  "benchmark": {
+   "base_dev": 18,
+   "base_test": 36,
+   "novel_supp": 18,
+   "novel_test": 36
+  },
+  "base_ga_weights": {
+   "w_rem": 0.47622981884606125,
+   "w_type": 1.4422792688055814,
+   "w_rel": 0.0,
+   "w_deg": 0.0,
+   "w_depth": 0.3124656658723302
+  },
+  "structural": {
+   "lam": 1.0,
+   "budget": 25,
+   "budgets": {
+    "25": [
+     {
+      "k": 0,
+      "n_seeds": 1,
+      "accuracy": 0.6666666666666666,
+      "accuracy_std": 0.0,
+      "avg_expanded": 13.666666666666666,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 2.0,
+      "redundant_ratio": 0.409380912297579
+     },
+     {
+      "k": 1,
+      "n_seeds": 5,
+      "accuracy": 0.6666666666666666,
+      "accuracy_std": 0.0,
+      "avg_expanded": 13.666666666666666,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 2.0,
+      "redundant_ratio": 0.4360475789642456
+     },
+     {
+      "k": 2,
+      "n_seeds": 5,
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "avg_expanded": 10.277777777777779,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 3.3333333333333335,
+      "redundant_ratio": 0.43620909223979415
+     },
+     {
+      "k": 4,
+      "n_seeds": 5,
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "avg_expanded": 10.277777777777779,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 3.3333333333333335,
+      "redundant_ratio": 0.43620909223979415
+     },
+     {
+      "k": 6,
+      "n_seeds": 1,
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "avg_expanded": 10.277777777777779,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 3.3333333333333335,
+      "redundant_ratio": 0.4362090922397941
+     }
+    ],
+    "12": [
+     {
+      "k": 0,
+      "n_seeds": 1,
+      "accuracy": 0.6666666666666666,
+      "accuracy_std": 0.0,
+      "avg_expanded": 9.333333333333334,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 2.0,
+      "redundant_ratio": 0.4412327641494309
+     },
+     {
+      "k": 1,
+      "n_seeds": 5,
+      "accuracy": 0.6666666666666666,
+      "accuracy_std": 0.0,
+      "avg_expanded": 9.333333333333334,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 2.0,
+      "redundant_ratio": 0.4620660974827643
+     },
+     {
+      "k": 2,
+      "n_seeds": 5,
+      "accuracy": 0.7777777777777778,
+      "accuracy_std": 0.0,
+      "avg_expanded": 9.083333333333334,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 2.4444444444444446,
+      "redundant_ratio": 0.4490289802789803
+     },
+     {
+      "k": 4,
+      "n_seeds": 5,
+      "accuracy": 0.7777777777777778,
+      "accuracy_std": 0.0,
+      "avg_expanded": 9.083333333333334,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 2.4444444444444446,
+      "redundant_ratio": 0.4490289802789803
+     },
+     {
+      "k": 6,
+      "n_seeds": 1,
+      "accuracy": 0.7777777777777778,
+      "accuracy_std": 0.0,
+      "avg_expanded": 9.083333333333334,
+      "avg_expanded_std": 0.0,
+      "avg_steps": 2.4444444444444446,
+      "redundant_ratio": 0.44902898027898036
+     }
+    ]
+   },
+   "lambda_sweep": {
+    "0.5": {
+     "1": {
+      "accuracy": 1.0,
+      "avg_expanded": 10.277777777777779
+     },
+     "2": {
+      "accuracy": 1.0,
+      "avg_expanded": 10.277777777777779
+     },
+     "4": {
+      "accuracy": 1.0,
+      "avg_expanded": 10.277777777777779
+     }
+    },
+    "1.0": {
+     "1": {
+      "accuracy": 0.6666666666666666,
+      "avg_expanded": 13.666666666666666
+     },
+     "2": {
+      "accuracy": 1.0,
+      "avg_expanded": 10.277777777777779
+     },
+     "4": {
+      "accuracy": 1.0,
+      "avg_expanded": 10.277777777777779
+     }
+    },
+    "2.0": {
+     "1": {
+      "accuracy": 0.6666666666666666,
+      "avg_expanded": 13.666666666666666
+     },
+     "2": {
+      "accuracy": 0.6666666666666666,
+      "avg_expanded": 13.666666666666666
+     },
+     "4": {
+      "accuracy": 1.0,
+      "avg_expanded": 10.277777777777779
+     }
+    }
+   },
+   "hand_h": {
+    "n": 36,
+    "accuracy": 0.2777777777777778,
+    "avg_expanded": 22.916666666666668,
+    "avg_steps": 0.8333333333333334,
+    "redundant_ratio": 0.5298097739654758,
+    "by_template": {
+     "作者→国家": {
+      "n": 12,
+      "accuracy": 0.8333333333333334,
+      "avg_expanded": 18.75
+     },
+     "论文→国家": {
+      "n": 12,
+      "accuracy": 0.0,
+      "avg_expanded": 25.0
+     },
+     "论文→城市": {
+      "n": 12,
+      "accuracy": 0.0,
+      "avg_expanded": 25.0
+     }
+    }
+   },
+   "zero_shot": {
+    "n": 36,
+    "accuracy": 0.6666666666666666,
+    "avg_expanded": 13.666666666666666,
+    "avg_steps": 2.0,
+    "redundant_ratio": 0.409380912297579,
+    "by_template": {
+     "作者→国家": {
+      "n": 12,
+      "accuracy": 1.0,
+      "avg_expanded": 7.416666666666667
+     },
+     "论文→国家": {
+      "n": 12,
+      "accuracy": 0.0,
+      "avg_expanded": 25.0
+     },
+     "论文→城市": {
+      "n": 12,
+      "accuracy": 1.0,
+      "avg_expanded": 8.583333333333334
+     }
+    }
+   },
+   "zero_shot_tight": {
+    "n": 36,
+    "accuracy": 0.6666666666666666,
+    "avg_expanded": 9.333333333333334,
+    "avg_steps": 2.0,
+    "redundant_ratio": 0.4412327641494309,
+    "by_template": {
+     "作者→国家": {
+      "n": 12,
+      "accuracy": 1.0,
+      "avg_expanded": 7.416666666666667
+     },
+     "论文→国家": {
+      "n": 12,
+      "accuracy": 0.0,
+      "avg_expanded": 12.0
+     },
+     "论文→城市": {
+      "n": 12,
+      "accuracy": 1.0,
+      "avg_expanded": 8.583333333333334
+     }
+    }
+   }
+  },
+  "feature": {
+   "base": {
+    "macro_f1": 0.37777777777777777,
+    "macro_recall": 0.2333333333333333,
+    "macro_precision": 1.0,
+    "per_template": {
+     "论文→城市": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "n": 3803,
+      "n_pos": 48
+     },
+     "作者→国家": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "n": 3120,
+      "n_pos": 48
+     },
+     "论文→国家": {
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.33333333333333337,
+      "n": 3828,
+      "n_pos": 60
+     }
+    }
+   },
+   "adapt_curves": [
+    {
+     "k": 1,
+     "macro_f1": 0.7776141384388806,
+     "macro_f1_std": 0.0,
+     "macro_recall": 0.6666666666666666,
+     "macro_precision": 0.936936936936937
+    },
+    {
+     "k": 2,
+     "macro_f1": 0.8388913159555361,
+     "macro_f1_std": 0.0,
+     "macro_recall": 0.7888888888888888,
+     "macro_precision": 0.9066293183940243
+    },
+    {
+     "k": 4,
+     "macro_f1": 0.8315712829474298,
+     "macro_f1_std": 0.004613132925172193,
+     "macro_recall": 0.7333333333333334,
+     "macro_precision": 0.960846560846561
+    },
+    {
+     "k": 6,
+     "macro_f1": 0.8283093053735255,
+     "macro_f1_std": 0.0,
+     "macro_recall": 0.7333333333333334,
+     "macro_precision": 0.9523809523809524
+    }
+   ],
+   "lam": 0.1
+  },
+  "confidence": {
+   "regime": {
+    "eps": 0.2,
+    "budget": 25,
+    "n_dev": 48,
+    "n_test": 72,
+    "acc_dev": 0.5625,
+    "acc_test": 0.6527777777777778
+   },
+   "cv": {
+    "0.5": 0.0813237088185981,
+    "1.0": 0.08652447163838908,
+    "2.0": 0.10761667442408049,
+    "5.0": 0.14412166986021646,
+    "10.0": 0.1321662868301472
+   },
+   "best_reg": 0.5,
+   "curves": [
+    {
+     "k": 0,
+     "reg": 0.5,
+     "ece": 0.2612803167384895,
+     "ece_std": 0.0,
+     "brier": 0.13139023874884706,
+     "brier_std": 0.0,
+     "nll": 0.3929952142773814,
+     "auroc": 0.9795744680851064
+    },
+    {
+     "k": 1,
+     "reg": 0.5,
+     "ece": 0.1915082581810824,
+     "ece_std": 0.03577366680627912,
+     "brier": 0.08801214973436218,
+     "brier_std": 0.02232807383820173,
+     "nll": 0.29463767631415855,
+     "auroc": 0.9795744680851064
+    },
+    {
+     "k": 2,
+     "reg": 0.5,
+     "ece": 0.15790941691993537,
+     "ece_std": 0.02211009794730273,
+     "brier": 0.06993199555207255,
+     "brier_std": 0.010819794944004472,
+     "nll": 0.25094317109548026,
+     "auroc": 0.9795744680851064
+    },
+    {
+     "k": 4,
+     "reg": 0.5,
+     "ece": 0.14559182339968343,
+     "ece_std": 0.04142300123370849,
+     "brier": 0.06556970154356431,
+     "brier_std": 0.017860059732447215,
+     "nll": 0.23766387549679502,
+     "auroc": 0.9795744680851064
+    },
+    {
+     "k": 8,
+     "reg": 0.5,
+     "ece": 0.09566036834220189,
+     "ece_std": 0.025203797867129733,
+     "brier": 0.04570694300188106,
+     "brier_std": 0.006805725102522393,
+     "nll": 0.182252273811582,
+     "auroc": 0.9795744680851064
+    },
+    {
+     "k": 16,
+     "reg": 0.5,
+     "ece": 0.08185238083870461,
+     "ece_std": 0.02506759172737546,
+     "brier": 0.04104983704574085,
+     "brier_std": 0.007579342524653298,
+     "nll": 0.16732609902554552,
+     "auroc": 0.9795744680851064
+    },
+    {
+     "k": 32,
+     "reg": 0.5,
+     "ece": 0.060865825081263536,
+     "ece_std": 0.017240242730981067,
+     "brier": 0.03507211489643042,
+     "brier_std": 0.003161514594790015,
+     "nll": 0.1472377769641809,
+     "auroc": 0.9795744680851064
+    },
+    {
+     "k": 48,
+     "reg": 0.5,
+     "ece": 0.0508269882423132,
+     "ece_std": 0.0,
+     "brier": 0.032690607866685185,
+     "brier_std": 0.0,
+     "nll": 0.14076986605366895,
+     "auroc": 0.9795744680851064
+    }
+   ],
+   "raw": {
+    "ece": 0.2612803167384894,
+    "brier": 0.13139023874884706,
+    "nll": 0.3929952142773814,
+    "auroc": 0.9795744680851064,
+    "curve": [
+     {
+      "bin": 0,
+      "lo": 0.0,
+      "hi": 0.125,
+      "n": 23,
+      "acc": 0.0,
+      "conf": 0.0
+     },
+     {
+      "bin": 2,
+      "lo": 0.25,
+      "hi": 0.375,
+      "n": 3,
+      "acc": 1.0,
+      "conf": 0.3117356558953974
+     },
+     {
+      "bin": 3,
+      "lo": 0.375,
+      "hi": 0.5,
+      "n": 7,
+      "acc": 1.0,
+      "conf": 0.46279716890575273
+     },
+     {
+      "bin": 4,
+      "lo": 0.5,
+      "hi": 0.625,
+      "n": 14,
+      "acc": 0.8571428571428571,
+      "conf": 0.5750330823110776
+     },
+     {
+      "bin": 5,
+      "lo": 0.625,
+      "hi": 0.75,
+      "n": 25,
+      "acc": 1.0,
+      "conf": 0.6385026756978885
+     }
+    ],
+    "risk_coverage": [
+     {
+      "coverage": 0.1,
+      "n": 7,
+      "accuracy": 1.0,
+      "threshold": 0.65625
+     },
+     {
+      "coverage": 0.2,
+      "n": 14,
+      "accuracy": 1.0,
+      "threshold": 0.625
+     },
+     {
+      "coverage": 0.3,
+      "n": 22,
+      "accuracy": 1.0,
+      "threshold": 0.625
+     },
+     {
+      "coverage": 0.4,
+      "n": 29,
+      "accuracy": 1.0,
+      "threshold": 0.5875047474733213
+     },
+     {
+      "coverage": 0.5,
+      "n": 36,
+      "accuracy": 0.9722222222222222,
+      "threshold": 0.55
+     },
+     {
+      "coverage": 0.6,
+      "n": 43,
+      "accuracy": 0.9534883720930233,
+      "threshold": 0.47557223271832183
+     },
+     {
+      "coverage": 0.7,
+      "n": 50,
+      "accuracy": 0.94,
+      "threshold": 0.0
+     },
+     {
+      "coverage": 0.8,
+      "n": 58,
+      "accuracy": 0.8103448275862069,
+      "threshold": 0.0
+     },
+     {
+      "coverage": 0.9,
+      "n": 65,
+      "accuracy": 0.7230769230769231,
+      "threshold": 0.0
+     },
+     {
+      "coverage": 1.0,
+      "n": 72,
+      "accuracy": 0.6527777777777778,
+      "threshold": 0.0
+     }
+    ]
+   },
+   "calibrated_k16": {
+    "ece": 0.048351717997353286,
+    "brier": 0.0341191601656856,
+    "nll": 0.14091615866083693,
+    "auroc": 0.9795744680851064,
+    "curve": [
+     {
+      "bin": 0,
+      "lo": 0.0,
+      "hi": 0.125,
+      "n": 23,
+      "acc": 0.0,
+      "conf": 4.133492456538476e-06
+     },
+     {
+      "bin": 4,
+      "lo": 0.5,
+      "hi": 0.625,
+      "n": 1,
+      "acc": 1.0,
+      "conf": 0.584787720864468
+     },
+     {
+      "bin": 5,
+      "lo": 0.625,
+      "hi": 0.75,
+      "n": 2,
+      "acc": 1.0,
+      "conf": 0.6505185716822643
+     },
+     {
+      "bin": 6,
+      "lo": 0.75,
+      "hi": 0.875,
+      "n": 8,
+      "acc": 1.0,
+      "conf": 0.8252435924651736
+     },
+     {
+      "bin": 7,
+      "lo": 0.875,
+      "hi": 1.0,
+      "n": 38,
+      "acc": 0.9473684210526315,
+      "conf": 0.9218683623833336
+     }
+    ],
+    "risk_coverage": [
+     {
+      "coverage": 0.1,
+      "n": 7,
+      "accuracy": 1.0,
+      "threshold": 0.9393280190774222
+     },
+     {
+      "coverage": 0.2,
+      "n": 14,
+      "accuracy": 1.0,
+      "threshold": 0.9262967551005087
+     },
+     {
+      "coverage": 0.3,
+      "n": 22,
+      "accuracy": 1.0,
+      "threshold": 0.9262967551005087
+     },
+     {
+      "coverage": 0.4,
+      "n": 29,
+      "accuracy": 1.0,
+      "threshold": 0.9080292456107604
+     },
+     {
+      "coverage": 0.5,
+      "n": 36,
+      "accuracy": 0.9722222222222222,
+      "threshold": 0.8864396166236604
+     },
+     {
+      "coverage": 0.6,
+      "n": 43,
+      "accuracy": 0.9534883720930233,
+      "threshold": 0.8315381593601971
+     },
+     {
+      "coverage": 0.7,
+      "n": 50,
+      "accuracy": 0.94,
+      "threshold": 4.1334924565384775e-06
+     },
+     {
+      "coverage": 0.8,
+      "n": 58,
+      "accuracy": 0.8103448275862069,
+      "threshold": 4.1334924565384775e-06
+     },
+     {
+      "coverage": 0.9,
+      "n": 65,
+      "accuracy": 0.7230769230769231,
+      "threshold": 4.1334924565384775e-06
+     },
+     {
+      "coverage": 1.0,
+      "n": 72,
+      "accuracy": 0.6527777777777778,
+      "threshold": 4.1334924565384775e-06
+     }
+    ],
+    "a": 1.5355858693267852,
+    "b": 1.7467312169194853,
+    "thresholds": {
+     "p>=0.5 coverage": 0.6805555555555556,
+     "p>=0.7 coverage": 0.6388888888888888,
+     "p>=0.7 selective_acc": 0.9565217391304348
+    }
+   }
+  }
+ },
+ "rag": {
+  "corpus": {
+   "n_docs": 2836,
+   "n_clean": 2116,
+   "n_noise": 720,
+   "noise_counts": {
+    "clean": 2116,
+    "concat": 180,
+    "negation": 100,
+    "rel_violation": 220,
+    "subject_swap": 220
+   }
+  },
+  "reranker": {
+   "weights": {
+    "bm25": 2.0519731813232305,
+    "cos": -1.915126837163171,
+    "entity_overlap": -0.0014462248519956224,
+    "subj_in_query": 0.6639409201200609,
+    "obj_in_query": 0.06100265188851512,
+    "rel_kw_match": 0.9827385105968187,
+    "subject_match": 1.3478061264148855,
+    "type_valid": 0.9671046125964724,
+    "multi_sentence": -0.3876839630624801,
+    "negation": -0.5468026888745512,
+    "len_norm": -0.34355437013857787,
+    "is_multi_entity": 0.0
+   },
+   "train_meta": {
+    "n_pairs": 1280,
+    "n_pos": 140,
+    "loss_curve": [
+     0.11802793255133877,
+     0.053729008661826054,
+     0.0724897578526315,
+     0.05423867403658415,
+     0.08308124456293482,
+     0.03501058924321254,
+     0.032837366078367555,
+     0.027868273694937547,
+     0.04848376262326071,
+     0.03293186431552916,
+     0.03340985914439115,
+     0.059321919234890746,
+     0.010690723301853963,
+     0.044179646703737696,
+     0.01407698318594915,
+     0.0035014545828132666,
+     0.027722892871460663,
+     0.041940317789503086,
+     0.025157788737299985,
+     0.039093225797172705,
+     0.0175110022221721,
+     0.04107392085272741,
+     0.03789661675915216,
+     0.035118703316368995,
+     0.021937722126153993,
+     0.03036191109806904,
+     0.05977156344722312,
+     0.03887739896944524,
+     0.03346393362848773,
+     0.029592026118823358,
+     0.06765725314085835,
+     0.045666231787441246,
+     0.05507685528120799,
+     0.045991575116625584,
+     0.00857869604376481,
+     0.0634926624429682,
+     0.0071859198833179655,
+     0.03590253324900226,
+     0.030650704956144952,
+     0.045507217895715144,
+     0.0252044117003911,
+     0.03571711106671317,
+     0.030132334959228096,
+     0.024244732197834854,
+     0.04307682775141342,
+     0.014863790955092807,
+     0.05081316298107696,
+     0.05457690079239518,
+     0.024664603283046916,
+     0.06164183189223945,
+     0.01641221572714049,
+     0.023326620573795198,
+     0.05900586964464594,
+     0.04876841062999541,
+     0.009730632887521004,
+     0.044796381910888576,
+     0.023331194756260526,
+     0.004575142354454582,
+     0.02223176223569791,
+     0.016700852738378246,
+     0.0055088815684432215,
+     0.010284912068212812,
+     0.03081613250369986,
+     0.03446876630810558,
+     0.05310462519508398,
+     0.026090364778111802,
+     0.05930907903750427,
+     0.0256548641143425,
+     0.02563465190857773,
+     0.08709040780373245,
+     0.03868720838851847,
+     0.026886146637524012,
+     0.025588640938217302,
+     0.020721357871058794,
+     0.027739393224124255,
+     0.02441734428791426,
+     0.04053659173249552,
+     0.04801984549997857,
+     0.04110838505201401,
+     0.06337386487139422,
+     0.009827021548827426,
+     0.05060667513986328,
+     0.019503449386586956,
+     0.029059903062179922,
+     0.04559837108593582,
+     0.012127648400784619,
+     0.04224821074215206,
+     0.026955538865161735,
+     0.014171166632199255,
+     0.029516520742009382,
+     0.019901791830399685,
+     0.013202667606450863,
+     0.07782533792137494,
+     0.03325917580697398,
+     0.04184483508178815,
+     0.0079996430725999,
+     0.0537631189984302,
+     0.029368929103873193,
+     0.047091616887687746,
+     0.025281305332762623,
+     0.036643629265474396,
+     0.04152182281978123,
+     0.041531214328293334,
+     0.043860898861705785,
+     0.013413670538222483,
+     0.03786567660832396,
+     0.025445921135254894,
+     0.032805721580087495,
+     0.015790732468832377,
+     0.00996515796856229,
+     0.021138037432769125,
+     0.02114498068052735,
+     0.022465285734411238,
+     0.012155359388538503,
+     0.028700424460460967,
+     0.018023681639625037,
+     0.005827142152799704,
+     0.02610555946439249,
+     0.029334972318388303,
+     0.014072880847022974
+    ],
+    "steps": 48
+   }
+  },
+  "chosen_delta": 0.4,
+  "delta_sweep_test": {
+   "0.2": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.06510416666666667,
+    "gold_hit_rate": 0.9166666666666666,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 8.552083333333334,
+    "avg_final_docs": 1.4479166666666667,
+    "noise_type_counts": {
+     "rel_violation": 1,
+     "subject_swap": 24
+    }
+   },
+   "0.4": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.07638888888888888,
+    "gold_hit_rate": 0.921875,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 8.380208333333334,
+    "avg_final_docs": 1.6197916666666667,
+    "noise_type_counts": {
+     "rel_violation": 1,
+     "subject_swap": 30
+    }
+   },
+   "0.6": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.0798611111111111,
+    "gold_hit_rate": 0.921875,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 8.354166666666666,
+    "avg_final_docs": 1.6458333333333333,
+    "noise_type_counts": {
+     "rel_violation": 1,
+     "subject_swap": 32
+    }
+   },
+   "0.8": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.07638888888888888,
+    "gold_hit_rate": 0.921875,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 8.333333333333334,
+    "avg_final_docs": 1.6666666666666667,
+    "noise_type_counts": {
+     "rel_violation": 1,
+     "subject_swap": 32
+    }
+   },
+   "1.0": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.07638888888888888,
+    "gold_hit_rate": 0.921875,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 8.333333333333334,
+    "avg_final_docs": 1.6666666666666667,
+    "noise_type_counts": {
+     "rel_violation": 1,
+     "subject_swap": 32
+    }
+   },
+   "1.5": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.0798611111111111,
+    "gold_hit_rate": 0.921875,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 8.302083333333334,
+    "avg_final_docs": 1.6979166666666667,
+    "noise_type_counts": {
+     "rel_violation": 1,
+     "subject_swap": 34
+    }
+   },
+   "2.0": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.08506944444444443,
+    "gold_hit_rate": 0.921875,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 8.203125,
+    "avg_final_docs": 1.796875,
+    "noise_type_counts": {
+     "rel_violation": 1,
+     "subject_swap": 38
+    }
+   }
+  },
+  "test": {
+   "通用RAG（BM25+TFIDF top3）": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.2725694444444444,
+    "gold_hit_rate": 0.7916666666666666,
+    "mrr_at10": 0.6394923941798941,
+    "avg_filtered": 7.0,
+    "avg_final_docs": 3.0,
+    "noise_type_counts": {
+     "concat": 12,
+     "negation": 5,
+     "rel_violation": 82,
+     "subject_swap": 58
+    }
+   },
+   "+对比重排（top3）": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.11979166666666667,
+    "gold_hit_rate": 0.921875,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 7.0,
+    "avg_final_docs": 3.0,
+    "noise_type_counts": {
+     "concat": 3,
+     "negation": 4,
+     "rel_violation": 6,
+     "subject_swap": 56
+    }
+   },
+   "+相对阈值过滤（不重排）": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.0954861111111111,
+    "gold_hit_rate": 0.890625,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 8.380208333333334,
+    "avg_final_docs": 1.6197916666666667,
+    "noise_type_counts": {
+     "rel_violation": 3,
+     "subject_swap": 39
+    }
+   },
+   "对比重排+过滤（TRACE-KG）": {
+    "n_steps": 192,
+    "top10_noise_ratio": 0.2515625,
+    "candidate_hit10": 0.9322916666666666,
+    "top3_noise_pollution": 0.07638888888888888,
+    "gold_hit_rate": 0.921875,
+    "mrr_at10": 0.8932291666666666,
+    "avg_filtered": 8.380208333333334,
+    "avg_final_docs": 1.6197916666666667,
+    "noise_type_counts": {
+     "rel_violation": 1,
+     "subject_swap": 30
+    }
+   }
+  },
+  "n_test_steps": 192
+ },
+ "factcheck": {
+  "delta": 0.4,
+  "verifier_compare": {
+   "无校验（直接输出生成结果）": {
+    "label": "无校验（直接输出生成结果）",
+    "claims": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 15,
+     "tn": 177,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n_claims": 192,
+     "n_corrupted": 15,
+     "grounding_rate_true_claims": 0.0,
+     "hallucinated_rate_before": 0.078125
+    },
+    "answer": {
+     "accuracy_before": 0.875,
+     "accuracy_after": 0.875,
+     "abstain_rate": 0.0,
+     "fixed_total": 0,
+     "unresolved_total": 0
+    }
+   },
+   "仅证据校验（SupportHead+检索证据）": {
+    "label": "仅证据校验（SupportHead+检索证据）",
+    "claims": {
+     "tp": 12,
+     "fp": 14,
+     "fn": 3,
+     "tn": 163,
+     "precision": 0.46153846153846156,
+     "recall": 0.8,
+     "f1": 0.5853658536585367,
+     "n_claims": 192,
+     "n_corrupted": 15,
+     "grounding_rate_true_claims": 0.9209039548022598,
+     "hallucinated_rate_before": 0.078125
+    },
+    "answer": {
+     "accuracy_before": 0.875,
+     "accuracy_after": 0.9027777777777778,
+     "abstain_rate": 0.05555555555555555,
+     "fixed_total": 22,
+     "unresolved_total": 8
+    }
+   },
+   "仅KG精确核验": {
+    "label": "仅KG精确核验",
+    "claims": {
+     "tp": 15,
+     "fp": 0,
+     "fn": 0,
+     "tn": 177,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_claims": 192,
+     "n_corrupted": 15,
+     "grounding_rate_true_claims": 0.9209039548022598,
+     "hallucinated_rate_before": 0.078125
+    },
+    "answer": {
+     "accuracy_before": 0.875,
+     "accuracy_after": 1.0,
+     "abstain_rate": 0.0,
+     "fixed_total": 15,
+     "unresolved_total": 0
+    }
+   },
+   "TRACE-KG（证据+KG+修正回路）": {
+    "label": "TRACE-KG（证据+KG+修正回路）",
+    "claims": {
+     "tp": 15,
+     "fp": 0,
+     "fn": 0,
+     "tn": 177,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_claims": 192,
+     "n_corrupted": 15,
+     "grounding_rate_true_claims": 0.9209039548022598,
+     "hallucinated_rate_before": 0.078125
+    },
+    "answer": {
+     "accuracy_before": 0.875,
+     "accuracy_after": 1.0,
+     "abstain_rate": 0.0,
+     "fixed_total": 15,
+     "unresolved_total": 0
+    }
+   }
+  },
+  "eps_sweep": {
+   "0.0": {
+    "label": "eps=0.0",
+    "claims": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 192,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "n_claims": 192,
+     "n_corrupted": 0,
+     "grounding_rate_true_claims": 0.9270833333333334,
+     "hallucinated_rate_before": 0.0
+    },
+    "answer": {
+     "accuracy_before": 1.0,
+     "accuracy_after": 1.0,
+     "abstain_rate": 0.0,
+     "fixed_total": 0,
+     "unresolved_total": 0
+    }
+   },
+   "0.1": {
+    "label": "eps=0.1",
+    "claims": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 0,
+     "tn": 186,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_claims": 192,
+     "n_corrupted": 6,
+     "grounding_rate_true_claims": 0.9247311827956989,
+     "hallucinated_rate_before": 0.03125
+    },
+    "answer": {
+     "accuracy_before": 0.9722222222222222,
+     "accuracy_after": 1.0,
+     "abstain_rate": 0.0,
+     "fixed_total": 6,
+     "unresolved_total": 0
+    }
+   },
+   "0.2": {
+    "label": "eps=0.2",
+    "claims": {
+     "tp": 15,
+     "fp": 0,
+     "fn": 0,
+     "tn": 177,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_claims": 192,
+     "n_corrupted": 15,
+     "grounding_rate_true_claims": 0.9209039548022598,
+     "hallucinated_rate_before": 0.078125
+    },
+    "answer": {
+     "accuracy_before": 0.875,
+     "accuracy_after": 1.0,
+     "abstain_rate": 0.0,
+     "fixed_total": 15,
+     "unresolved_total": 0
+    }
+   },
+   "0.3": {
+    "label": "eps=0.3",
+    "claims": {
+     "tp": 19,
+     "fp": 0,
+     "fn": 0,
+     "tn": 173,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_claims": 192,
+     "n_corrupted": 19,
+     "grounding_rate_true_claims": 0.9190751445086706,
+     "hallucinated_rate_before": 0.09895833333333333
+    },
+    "answer": {
+     "accuracy_before": 0.8472222222222222,
+     "accuracy_after": 1.0,
+     "abstain_rate": 0.0,
+     "fixed_total": 19,
+     "unresolved_total": 0
+    }
+   },
+   "0.4": {
+    "label": "eps=0.4",
+    "claims": {
+     "tp": 24,
+     "fp": 0,
+     "fn": 0,
+     "tn": 168,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "n_claims": 192,
+     "n_corrupted": 24,
+     "grounding_rate_true_claims": 0.9166666666666666,
+     "hallucinated_rate_before": 0.125
+    },
+    "answer": {
+     "accuracy_before": 0.7916666666666666,
+     "accuracy_after": 1.0,
+     "abstain_rate": 0.0,
+     "fixed_total": 24,
+     "unresolved_total": 0
+    }
+   }
+  },
+  "unanswerable": {
+   "0.5": {
+    "n": 24,
+    "naive_fabrication_rate": 0.4166666666666667,
+    "verified_answer_rate": 0.0,
+    "verified_abstain_rate": 1.0,
+    "n_claims": 15,
+    "n_flagged_claims": 15,
+    "injected_rate": 0.4166666666666667
+   },
+   "1.0": {
+    "n": 24,
+    "naive_fabrication_rate": 1.0,
+    "verified_answer_rate": 0.0,
+    "verified_abstain_rate": 1.0,
+    "n_claims": 36,
+    "n_flagged_claims": 36,
+    "injected_rate": 1.0
+   }
+  },
+  "evidence_only_false_negatives": [
+   {
+    "qid": "Q056",
+    "claim": "城市上海位于美国。",
+    "evidence_doc": "N00003",
+    "evidence_score": 0.9136
+   },
+   {
+    "qid": "Q059",
+    "claim": "城市爱丁堡位于中国。",
+    "evidence_doc": "N00177",
+    "evidence_score": 0.9136
+   },
+   {
+    "qid": "Q087",
+    "claim": "城市上海位于美国。",
+    "evidence_doc": "N00003",
+    "evidence_score": 0.9136
+   }
+  ]
+ },
+ "ablation": {
+  "regime": {
+   "search_eps": 0.2,
+   "gen_eps": 0.2,
+   "budget": 25,
+   "n_test": 72
+  },
+  "configs": {
+   "A* (GA h) + 无校验生成": {
+    "accuracy": 0.875,
+    "claim_false_rate": 0.078125,
+    "n_claims": 192,
+    "n_false": 15,
+    "search_ms": 0.05962847222222721,
+    "total_ms": 0.05962847222222721
+   },
+   "Hybrid（无护栏）+ 无校验生成": {
+    "accuracy": 0.5833333333333334,
+    "claim_false_rate": 0.1223021582733813,
+    "n_claims": 139,
+    "n_false": 17,
+    "search_ms": 0.5618871527777798,
+    "total_ms": 0.5618871527777798
+   },
+   "Hybrid + 护栏 + 无校验生成": {
+    "accuracy": 0.875,
+    "claim_false_rate": 0.078125,
+    "n_claims": 192,
+    "n_false": 15,
+    "search_ms": 0.8134664305555515,
+    "total_ms": 0.8134664305555515
+   },
+   "TRACE-KG（护栏+对比RAG+校验修正）": {
+    "accuracy": 1.0,
+    "abstain_rate": 0.0,
+    "avg_expanded": 4.236111111111111,
+    "avg_grounding": 0.8657444444444443,
+    "claim_false_rate": 0.0,
+    "n_claims_after": 192,
+    "n_false_after": 0,
+    "repaired_total": 15,
+    "unresolved_total": 0,
+    "search_ms": 0.8634305555555558,
+    "evidence_ms": 15.69794444444444,
+    "verify_ms": 1.1052083333333336,
+    "total_ms": 17.711512722222217
+   }
+  },
+  "evidence_compare": {
+   "generic_RAG": {
+    "n_claims": 192,
+    "grounding_rate": 0.78125,
+    "noise_ratio": 0.27798507462686567
+   },
+   "contrastive_RAG": {
+    "n_claims": 192,
+    "grounding_rate": 0.9322916666666666,
+    "noise_ratio": 0.10163934426229508
+   }
+  }
+ },
+ "cases": {
+  "clean_4hop": {
+   "qid": "Q102",
+   "question": "《因果推断驱动的实体对齐框架（No.125）》这篇论文的作者所在机构所在的城市属于哪个国家？",
+   "gold": "美国",
+   "gold_path": [
+    [
+     "作者",
+     "宋琳"
+    ],
+    [
+     "所属机构",
+     "谷歌研究院"
+    ],
+    [
+     "所在城市",
+     "纽约"
+    ],
+    [
+     "位于国家",
+     "美国"
+    ]
+   ],
+   "method_compare": {
+    "BFS": {
+     "expanded": 25,
+     "correct": false,
+     "pred": null
+    },
+    "A*(无启发)": {
+     "expanded": 25,
+     "correct": false,
+     "pred": null
+    },
+    "A*(手写h)": {
+     "expanded": 25,
+     "correct": false,
+     "pred": null
+    },
+    "A*(GA优化h)": {
+     "expanded": 7,
+     "correct": true,
+     "pred": "美国"
+    },
+    "MCTS": {
+     "expanded": 25,
+     "correct": false,
+     "pred": null
+    },
+    "A*(无启发)+LLM": {
+     "expanded": 25,
+     "correct": false,
+     "pred": null
+    },
+    "A*(GA h)+LLM": {
+     "expanded": 7,
+     "correct": true,
+     "pred": "美国"
+    },
+    "Hybrid": {
+     "expanded": 7,
+     "correct": true,
+     "pred": "美国"
+    },
+    "Hybrid(无启发)": {
+     "expanded": 16,
+     "correct": true,
+     "pred": "美国"
+    }
+   },
+   "answer": "美国",
+   "confidence": {
+    "calibrated": 0.9405,
+    "level": "高",
+    "llm_path_score": 0.6233,
+    "evidence_support": 1.0
+   },
+   "search": {
+    "method": "Hybrid+Guard",
+    "found": true,
+    "path": [
+     [
+      "作者",
+      "何婷"
+     ],
+     [
+      "所属机构",
+      "谷歌研究院"
+     ],
+     [
+      "所在城市",
+      "纽约"
+     ],
+     [
+      "位于国家",
+      "美国"
+     ]
+    ],
+    "path_entities": [
+     "因果推断驱动的实体对齐框架（No.125）",
+     "何婷",
+     "谷歌研究院",
+     "纽约",
+     "美国"
+    ],
+    "expanded": 7,
+    "generated": 51,
+    "steps": 4,
+    "redundant_ratio": 0.2857,
+    "elapsed_ms": 0.912,
+    "tool_expanded": "A* / 混合搜索",
+    "guard_enabled": true,
+    "search_eps": 0.0,
+    "stats": {
+     "quarantine_size": 0,
+     "replayed_edges": 0,
+     "llm_calls": 28,
+     "llm_veto": 0,
+     "llm_soft_veto": 1,
+     "llm_disagree": 0
+    }
+   },
+   "evidence": {
+    "steps": [
+     {
+      "step": 0,
+      "query": "《因果推断驱动的实体对齐框架（No.125）》这篇论文的作者所在机构所在的城市属于哪个国家？",
+      "current": "因果推断驱动的实体对齐框架（No.125）",
+      "candidates": [
+       {
+        "doc_id": "D01246",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。",
+        "score": -17.2434,
+        "bm25": 0.9718,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "D01244",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是宋琳。",
+        "score": -17.3754,
+        "bm25": 0.9834,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "宋琳"
+       },
+       {
+        "doc_id": "D01250",
+        "text": "论文《因果推断驱动的实体对齐框架（No.125）》发表于SIGIR。",
+        "score": -19.5178,
+        "bm25": 0.8623,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "发表于",
+        "object": "SIGIR"
+       },
+       {
+        "doc_id": "D01248",
+        "text": "论文《因果推断驱动的实体对齐框架（No.125）》的研究主题是因果推断。",
+        "score": -19.7408,
+        "bm25": 0.9118,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "研究主题",
+        "object": "因果推断"
+       },
+       {
+        "doc_id": "D01249",
+        "text": "主题“因果推断”的论文包括《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -20.7552,
+        "bm25": 0.9678,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断",
+        "relation": "主题论文",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "D01245",
+        "text": "宋琳撰写了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -21.6517,
+        "bm25": 0.9065,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "宋琳",
+        "relation": "撰写",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "D01251",
+        "text": "会议SIGIR收录了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -21.6796,
+        "bm25": 0.8039,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "SIGIR",
+        "relation": "收录论文",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "N00160",
+        "text": "陈杰撰写了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -21.6801,
+        "bm25": 0.909,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "陈杰",
+        "relation": "撰写",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "D01247",
+        "text": "何婷撰写了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -21.7291,
+        "bm25": 0.9133,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "N00391",
+        "text": "《何婷》的作者是因果推断驱动的实体对齐框架（No.125）。",
+        "score": -24.8831,
+        "bm25": 0.9784,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "何婷",
+        "relation": "作者",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D01246",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "何婷",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "因果推断驱动的实体对齐框架（No.125）",
+         "作者",
+         "何婷"
+        ]
+       },
+       {
+        "doc_id": "D01244",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是宋琳。",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "宋琳",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "因果推断驱动的实体对齐框架（No.125）",
+         "作者",
+         "宋琳"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 8
+     },
+     {
+      "step": 1,
+      "query": "何婷 国家",
+      "current": "何婷",
+      "candidates": [
+       {
+        "doc_id": "D00198",
+        "text": "作者何婷的所属机构是谷歌研究院。",
+        "score": -17.4788,
+        "bm25": 0.8256,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "所属机构",
+        "object": "谷歌研究院"
+       },
+       {
+        "doc_id": "D00493",
+        "text": "何婷撰写了论文《面向路径搜索的因果推断模型（No.31）》。",
+        "score": -18.886,
+        "bm25": 0.8108,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "面向路径搜索的因果推断模型（No.31）"
+       },
+       {
+        "doc_id": "N00178",
+        "text": "何婷撰写了论文《面向序列建模的强化学习模型（No.141）》。",
+        "score": -18.9162,
+        "bm25": 0.8108,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "面向序列建模的强化学习模型（No.141）"
+       },
+       {
+        "doc_id": "D01247",
+        "text": "何婷撰写了论文《因果推断驱动的实体对齐框架（No.125）》。",
+        "score": -19.019,
+        "bm25": 0.8198,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "N00216",
+        "text": "何婷撰写了论文《面向语义匹配的图神经网络模型（No.07）》。",
+        "score": -19.2099,
+        "bm25": 0.8172,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "何婷",
+        "relation": "撰写",
+        "object": "面向语义匹配的图神经网络模型（No.07）"
+       },
+       {
+        "doc_id": "D00199",
+        "text": "机构谷歌研究院的成员包括何婷。",
+        "score": -21.3732,
+        "bm25": 0.84,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "N00391",
+        "text": "《何婷》的作者是因果推断驱动的实体对齐框架（No.125）。",
+        "score": -22.3641,
+        "bm25": 0.8268,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "何婷",
+        "relation": "作者",
+        "object": "因果推断驱动的实体对齐框架（No.125）"
+       },
+       {
+        "doc_id": "D00492",
+        "text": "《面向路径搜索的因果推断模型（No.31）》的作者是何婷。",
+        "score": -22.6993,
+        "bm25": 0.8136,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "面向路径搜索的因果推断模型（No.31）",
+        "relation": "作者",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "D00686",
+        "text": "《面向分布式训练的因果推断模型（No.56）》的作者是何婷。",
+        "score": -22.8057,
+        "bm25": 0.8002,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "面向分布式训练的因果推断模型（No.56）",
+        "relation": "作者",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "D01246",
+        "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。",
+        "score": -22.8233,
+        "bm25": 0.8218,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "因果推断驱动的实体对齐框架（No.125）",
+        "relation": "作者",
+        "object": "何婷"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D00198",
+        "text": "作者何婷的所属机构是谷歌研究院。",
+        "subject": "何婷",
+        "relation": "所属机构",
+        "object": "谷歌研究院",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "何婷",
+         "所属机构",
+         "谷歌研究院"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 9
+     },
+     {
+      "step": 2,
+      "query": "谷歌研究院 国家",
+      "current": "谷歌研究院",
+      "candidates": [
+       {
+        "doc_id": "D00044",
+        "text": "机构谷歌研究院所在的城市是纽约。",
+        "score": -18.8059,
+        "bm25": 0.8435,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "D00199",
+        "text": "机构谷歌研究院的成员包括何婷。",
+        "score": -18.8799,
+        "bm25": 0.8748,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "何婷"
+       },
+       {
+        "doc_id": "D00197",
+        "text": "机构谷歌研究院的成员包括宋琳。",
+        "score": -18.9135,
+        "bm25": 0.8778,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "宋琳"
+       },
+       {
+        "doc_id": "N00175",
+        "text": "机构谷歌研究院的成员包括刘文。",
+        "score": -19.0146,
+        "bm25": 0.8866,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "刘文"
+       },
+       {
+        "doc_id": "N00411",
+        "text": "论文《谷歌研究院》发表于宋琳。",
+        "score": -22.689,
+        "bm25": 1.0,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "谷歌研究院",
+        "relation": "发表于",
+        "object": "宋琳"
+       },
+       {
+        "doc_id": "D00196",
+        "text": "作者宋琳的所属机构是谷歌研究院。",
+        "score": -22.8265,
+        "bm25": 0.8418,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "宋琳",
+        "relation": "所属机构",
+        "object": "谷歌研究院"
+       },
+       {
+        "doc_id": "N00539",
+        "text": "机构谷歌研究院所在的城市是纽约。论文《基于大语言模型的表征学习方法研究（No.176）》引用了论文《一种改进的语音识别算法及其在语义匹配中的应用（No.52）》。",
+        "score": -23.0012,
+        "bm25": 0.4995,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "D00198",
+        "text": "作者何婷的所属机构是谷歌研究院。",
+        "score": -23.05,
+        "bm25": 0.8613,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "何婷",
+        "relation": "所属机构",
+        "object": "谷歌研究院"
+       },
+       {
+        "doc_id": "N00406",
+        "text": "城市微软亚洲研究院位于刘文。",
+        "score": -25.0337,
+        "bm25": 0.284,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "微软亚洲研究院",
+        "relation": "位于国家",
+        "object": "刘文"
+       },
+       {
+        "doc_id": "N00599",
+        "text": "主题“推荐系统”的论文包括《一种改进的推荐系统算法及其在多模态融合中的应用（No.85）》。机构谷歌研究院的成员包括何婷。",
+        "score": -27.1532,
+        "bm25": 0.5583,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "推荐系统",
+        "relation": "主题论文",
+        "object": "一种改进的推荐系统算法及其在多模态融合中的应用（No.85）"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D00044",
+        "text": "机构谷歌研究院所在的城市是纽约。",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "谷歌研究院",
+         "所在城市",
+         "纽约"
+        ]
+       },
+       {
+        "doc_id": "D00199",
+        "text": "机构谷歌研究院的成员包括何婷。",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "何婷",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "谷歌研究院",
+         "成员",
+         "何婷"
+        ]
+       },
+       {
+        "doc_id": "D00197",
+        "text": "机构谷歌研究院的成员包括宋琳。",
+        "subject": "谷歌研究院",
+        "relation": "成员",
+        "object": "宋琳",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "谷歌研究院",
+         "成员",
+         "宋琳"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 7
+     },
+     {
+      "step": 3,
+      "query": "纽约 国家",
+      "current": "纽约",
+      "candidates": [
+       {
+        "doc_id": "D00013",
+        "text": "城市纽约位于美国。",
+        "score": -15.6715,
+        "bm25": 0.8895,
+        "kept": true,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "纽约",
+        "relation": "位于国家",
+        "object": "美国"
+       },
+       {
+        "doc_id": "N00623",
+        "text": "城市纽约位于美国的说法并不成立。",
+        "score": -21.0323,
+        "bm25": 0.7241,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "negation",
+        "subject": "纽约",
+        "relation": "位于国家",
+        "object": "美国"
+       },
+       {
+        "doc_id": "N00223",
+        "text": "纽约撰写了论文《美国》。",
+        "score": -22.5994,
+        "bm25": 1.0,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "rel_violation",
+        "subject": "纽约",
+        "relation": "撰写",
+        "object": "美国"
+       },
+       {
+        "doc_id": "D00044",
+        "text": "机构谷歌研究院所在的城市是纽约。",
+        "score": -22.9283,
+        "bm25": 0.6424,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "D00045",
+        "text": "机构哥伦比亚大学所在的城市是纽约。",
+        "score": -23.1009,
+        "bm25": 0.6381,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "哥伦比亚大学",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "N00543",
+        "text": "论文《一种改进的图神经网络算法及其在知识推理中的应用（No.05）》的研究主题是图神经网络。城市纽约位于美国。",
+        "score": -26.3236,
+        "bm25": 0.4927,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "一种改进的图神经网络算法及其在知识推理中的应用（No.05）",
+        "relation": "研究主题",
+        "object": "图神经网络"
+       },
+       {
+        "doc_id": "N00539",
+        "text": "机构谷歌研究院所在的城市是纽约。论文《基于大语言模型的表征学习方法研究（No.176）》引用了论文《一种改进的语音识别算法及其在语义匹配中的应用（No.52）》。",
+        "score": -27.0117,
+        "bm25": 0.3652,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "concat",
+        "subject": "谷歌研究院",
+        "relation": "所在城市",
+        "object": "纽约"
+       },
+       {
+        "doc_id": "D01848",
+        "text": "《一种改进的图神经网络算法及其在序列建模中的应用（No.199）》的作者是吴平。",
+        "score": -28.0804,
+        "bm25": 0.2572,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "一种改进的图神经网络算法及其在序列建模中的应用（No.199）",
+        "relation": "作者",
+        "object": "吴平"
+       },
+       {
+        "doc_id": "N00138",
+        "text": "主题“推荐系统”的论文包括《一种改进的图神经网络算法及其在序列建模中的应用（No.199）》。",
+        "score": -28.3309,
+        "bm25": 0.2608,
+        "kept": false,
+        "is_noise": true,
+        "noise_type": "subject_swap",
+        "subject": "推荐系统",
+        "relation": "主题论文",
+        "object": "一种改进的图神经网络算法及其在序列建模中的应用（No.199）"
+       },
+       {
+        "doc_id": "D02037",
+        "text": "论文《一种改进的图神经网络算法及其在序列建模中的应用（No.145）》引用了论文《实体对齐中的强化学习关键技术（No.13）》。",
+        "score": -29.7846,
+        "bm25": 0.3539,
+        "kept": false,
+        "is_noise": false,
+        "noise_type": "clean",
+        "subject": "一种改进的图神经网络算法及其在序列建模中的应用（No.145）",
+        "relation": "引用",
+        "object": "实体对齐中的强化学习关键技术（No.13）"
+       }
+      ],
+      "kept": [
+       {
+        "doc_id": "D00013",
+        "text": "城市纽约位于美国。",
+        "subject": "纽约",
+        "relation": "位于国家",
+        "object": "美国",
+        "is_noise": false,
+        "noise_type": "clean",
+        "source_triple": [
+         "纽约",
+         "位于国家",
+         "美国"
+        ]
+       }
+      ],
+      "relevant_docs": [],
+      "filtered_count": 9
+     }
+    ],
+    "evidence": [
+     {
+      "doc_id": "D01246",
+      "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是何婷。",
+      "score": -17.2434,
+      "bm25": 0.9718,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "因果推断驱动的实体对齐框架（No.125）",
+      "relation": "作者",
+      "object": "何婷",
+      "step": 0
+     },
+     {
+      "doc_id": "D01244",
+      "text": "《因果推断驱动的实体对齐框架（No.125）》的作者是宋琳。",
+      "score": -17.3754,
+      "bm25": 0.9834,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "因果推断驱动的实体对齐框架（No.125）",
+      "relation": "作者",
+      "object": "宋琳",
+      "step": 0
+     },
+     {
+      "doc_id": "D00198",
+      "text": "作者何婷的所属机构是谷歌研究院。",
+      "score": -17.4788,
+      "bm25": 0.8256,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "何婷",
+      "relation": "所属机构",
+      "object": "谷歌研究院",
+      "step": 1
+     },
+     {
+      "doc_id": "D00044",
+      "text": "机构谷歌研究院所在的城市是纽约。",
+      "score": -18.8059,
+      "bm25": 0.8435,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "谷歌研究院",
+      "relation": "所在城市",
+      "object": "纽约",
+      "step": 2
+     },
+     {
+      "doc_id": "D00199",
+      "text": "机构谷歌研究院的成员包括何婷。",
+      "score": -18.8799,
+      "bm25": 0.8748,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "谷歌研究院",
+      "relation": "成员",
+      "object": "何婷",
+      "step": 2
+     },
+     {
+      "doc_id": "D00197",
+      "text": "机构谷歌研究院的成员包括宋琳。",
+      "score": -18.9135,
+      "bm25": 0.8778,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "谷歌研究院",
+      "relation": "成员",
+      "object": "宋琳",
+      "step": 2
+     },
+     {
+      "doc_id": "D00013",
+      "text": "城市纽约位于美国。",
+      "score": -15.6715,
+      "bm25": 0.8895,
+      "kept": true,
+      "is_noise": false,
+      "noise_type": "clean",
+      "subject": "纽约",
+      "relation": "位于国家",
+      "object": "美国",
+      "step": 3
+     }
+    ],
+    "n_candidates": 40,
+    "n_kept": 7,
+    "filtered": 33
+   },
+   "verification": {
+    "n_claims": 4,
+    "n_hallucinated": 0,
+    "n_grounded": 4,
+    "grounding_rate": 1.0,
+    "repaired": 0,
+    "unresolved": 0,
+    "repair_methods": [
+     "保留",
+     "保留",
+     "保留",
+     "保留"
+    ],
+    "repair_answer": "美国",
+    "kg_used": true
+   }
+  },
+  "guard_rescue": {
+   "qid": "Q011",
+   "question": "《融合强化学习的路径搜索系统设计与实现（No.143）》这篇论文的作者来自哪个机构？",
+   "gold": "中国科学技术大学",
+   "plain": {
+    "answer": "华为诺亚方舟实验室",
+    "correct": false,
+    "expanded": 5,
+    "veto": 3,
+    "calls": 25
+   },
+   "guard": {
+    "answer": "中国科学技术大学",
+    "correct": true,
+    "expanded": 3,
+    "veto": 0,
+    "soft_veto": 3,
+    "disagree": 1,
+    "replayed_edges": 0
+   }
+  },
+  "factcheck_repair": {
+   "qid": "Q056",
+   "question": "机构上海交通大学所在的城市属于哪个国家？",
+   "gold": "中国",
+   "raw_answer": "美国",
+   "final_answer": "中国",
+   "raw_text": "机构上海交通大学所在的城市是上海。城市上海位于美国。因此答案是「美国」。",
+   "final_text": "机构上海交通大学所在的城市是上海。城市上海位于中国。因此答案是「中国」。",
+   "claims": [
+    {
+     "text": "机构上海交通大学所在的城市是上海。",
+     "subject": "上海交通大学",
+     "relation": "所在城市",
+     "object": "上海",
+     "corrupted": false,
+     "corruption": null,
+     "supported": true,
+     "hallucinated": false,
+     "grounded": true,
+     "kg_exact": true,
+     "evidence_score": 0.9136,
+     "evidence_doc": "D00025",
+     "evidence_exact": true
+    },
+    {
+     "text": "城市上海位于美国。",
+     "subject": "上海",
+     "relation": "位于国家",
+     "object": "美国",
+     "corrupted": true,
+     "corruption": "object_swap",
+     "supported": false,
+     "hallucinated": true,
+     "grounded": true,
+     "kg_exact": false,
+     "evidence_score": 0.9136,
+     "evidence_doc": "N00003",
+     "evidence_exact": true
+    }
+   ],
+   "verification": {
+    "n_claims": 2,
+    "n_hallucinated": 1,
+    "n_grounded": 2,
+    "grounding_rate": 1.0,
+    "repaired": 1,
+    "unresolved": 0,
+    "repair_methods": [
+     "保留",
+     "KG补全(object)"
+    ],
+    "repair_answer": "中国",
+    "kg_used": true
+   }
+  }
+ },
+ "presets": [
+  {
+   "qid": "Q102",
+   "name": "四跳推理 · 干净输入",
+   "desc": "4 跳题：BFS 耗尽 25 次预算仍失败，GA 启发 A* 仅 7 次扩展。",
+   "question": "《因果推断驱动的实体对齐框架（No.125）》这篇论文的作者所在机构所在的城市属于哪个国家？",
+   "gold": "美国",
+   "hops": 4,
+   "template": "论文→国家",
+   "search_eps": 0.0,
+   "gen_eps": 0.0,
+   "budget": 25,
+   "seed": 0
+  },
+  {
+   "qid": "Q011",
+   "name": "护栏救援 · 搜索幻觉",
+   "desc": "2 跳题：无护栏时 LLM 误否决导致答错；双重校验 + 权限保护 + 回放后答对。",
+   "question": "《融合强化学习的路径搜索系统设计与实现（No.143）》这篇论文的作者来自哪个机构？",
+   "gold": "中国科学技术大学",
+   "hops": 2,
+   "template": "论文→机构",
+   "search_eps": 0.2,
+   "gen_eps": 0.0,
+   "budget": 25,
+   "seed": 0
+  },
+  {
+   "qid": "Q056",
+   "name": "幻觉校验 · 投毒证据",
+   "desc": "2 跳题：生成解释被篡改，且证据库中存在同句噪声文档；KG 核验识别并修正。",
+   "question": "机构上海交通大学所在的城市属于哪个国家？",
+   "gold": "中国",
+   "hops": 2,
+   "template": "机构→国家",
+   "search_eps": 0.0,
+   "gen_eps": 0.2,
+   "budget": 25,
+   "seed": 7
+  },
+  {
+   "qid": "Q120",
+   "name": "四跳推理 · 另一实例",
+   "desc": "4 跳题，展示跨实体链的作者—机构—城市—国家推理。",
+   "question": "《推荐系统驱动的语义匹配框架（No.49）》这篇论文的作者所在机构所在的城市属于哪个国家？",
+   "gold": "中国",
+   "hops": 4,
+   "template": "论文→国家",
+   "search_eps": 0.0,
+   "gen_eps": 0.0,
+   "budget": 25,
+   "seed": 0
+  },
+  {
+   "qid": "Q024",
+   "name": "护栏救援 · 无解恢复",
+   "desc": "2 跳题：无护栏时搜索失败；护栏下恢复正确路径。",
+   "question": "作者徐明所在机构位于哪座城市？",
+   "gold": "合肥",
+   "hops": 2,
+   "template": "作者→城市",
+   "search_eps": 0.2,
+   "gen_eps": 0.0,
+   "budget": 25,
+   "seed": 0
+  },
+  {
+   "qid": "Q001",
+   "name": "两跳推理 · 干净输入",
+   "desc": "2 跳题，展示基础路径与证据检索。",
+   "question": "《因果推断驱动的分布式训练框架（No.113）》这篇论文的作者来自哪个机构？",
+   "gold": "微软亚洲研究院",
+   "hops": 2,
+   "template": "论文→机构",
+   "search_eps": 0.0,
+   "gen_eps": 0.0,
+   "budget": 25,
+   "seed": 0
+  }
+ ],
+ "unanswerable_preset": {
+  "name": "不可答问题 · 拒答演示",
+  "question": "《不存在的论文（No.999）》这篇论文的作者来自哪个机构？",
+  "desc": "起点实体不在知识图谱中；无校验生成可能编造，TRACE-KG 会拒答。"
+ }
+}

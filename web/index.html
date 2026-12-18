@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRACE-KG · 面向知识图谱多跳推理的可信混合搜索框架</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#demo" data-nav="demo">
+        <span class="brand-mark">T</span>
+        <span class="brand-text">
+          <strong>TRACE-KG</strong>
+          <small>可信知识图谱多跳推理</small>
+        </span>
+      </a>
+      <nav class="nav" id="main-nav">
+        <button class="nav-btn active" data-view="demo">推理演示</button>
+        <button class="nav-btn" data-view="dashboard">实验看板</button>
+        <button class="nav-btn" data-view="framework">框架与方法</button>
+        <button class="nav-btn" data-view="about">系统说明</button>
+      </nav>
+      <div class="top-actions">
+        <span class="status-dot" title="离线可复现"></span>
+        <span class="status-text">离线可复现</span>
+        <a class="gh-btn" href="https://github.com/ClearViper3/TRACE-KG" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 推理演示 ================= -->
+    <section class="view active" id="view-demo">
+      <div class="demo-hero">
+        <div>
+          <p class="eyebrow">Trustworthy Reasoning with Adaptive Calibration &amp; Evidence</p>
+          <h1>让多跳推理既<em>找得到</em>，也<em>说得清</em>、<em>信得过</em></h1>
+          <p class="hero-sub">结构引导的混合搜索 · 大模型护栏 · 小样本校准 · 对比式证据增强与 claim 级 hallucination 校验。</p>
+        </div>
+        <div class="hero-chips">
+          <span class="chip blue">372 实体 / 2116 三元组</span>
+          <span class="chip aqua">GA 启发 + A*/MCTS</span>
+          <span class="chip orange">LLM Guard</span>
+          <span class="chip violet">对比式 RAG</span>
+        </div>
+      </div>
+
+      <div class="demo-grid">
+        <aside class="panel question-panel">
+          <div class="panel-head">
+            <h2>提问与干预</h2>
+            <button class="text-btn" id="btn-reset">重置</button>
+          </div>
+
+          <label class="field-label">示例问题</label>
+          <div id="preset-list" class="preset-list"></div>
+
+          <label class="field-label" for="q-input">自定义问题</label>
+          <textarea id="q-input" rows="3" placeholder="例如：《因果推断驱动的实体对齐框架（No.125）》这篇论文的作者所在机构所在的城市属于哪个国家？"></textarea>
+          <div class="quick-row">
+            <button class="link-btn" id="btn-unanswerable">试试不可答问题 →</button>
+            <span class="hint">不可答示例：虚构实体，用于观察拒答</span>
+          </div>
+
+          <div class="controls">
+            <div class="control-row">
+              <label for="budget-select">单题扩展预算</label>
+              <select id="budget-select">
+                <option value="25" selected>25 个节点（主实验）</option>
+                <option value="12">12 个节点（紧预算）</option>
+                <option value="8">8 个节点（极紧预算）</option>
+              </select>
+            </div>
+            <div class="control-row slider-row">
+              <label for="search-eps">搜索引导幻觉 ε <span class="val" id="search-eps-val">0%</span></label>
+              <input type="range" id="search-eps" min="0" max="0.4" step="0.05" value="0">
+              <small>模拟 LLM 动作校验 / 路径打分的错误率</small>
+            </div>
+            <div class="control-row slider-row">
+              <label for="gen-eps">解释生成幻觉 ε <span class="val" id="gen-eps-val">0%</span></label>
+              <input type="range" id="gen-eps" min="0" max="0.4" step="0.05" value="0">
+              <small>模拟生成解释中 claim 级事实错误</small>
+            </div>
+            <div class="control-row switch-row">
+              <label for="guard-toggle">启用 LLM 护栏（双检 / 权限 / 置信分级 / 回放）</label>
+              <input type="checkbox" id="guard-toggle" checked>
+            </div>
+          </div>
+
+          <button class="primary-btn" id="btn-run">
+            <span class="btn-label">开始推理</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <p class="footnote">所有结果由本地离线引擎实时计算；LLM 使用确定性 Mock 模拟器，可通过环境变量接入真实 OpenAI 兼容接口。</p>
+        </aside>
+
+        <section class="result-col" id="result-root">
+          <div class="panel empty-state" id="empty-state">
+            <div class="empty-icon">⌘</div>
+            <h3>等待一次推理</h3>
+            <p>选择左侧示例或输入问题，点击「开始推理」。<br>将展示推理路径、搜索轨迹、证据过滤与 claim 级校验全过程。</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= 实验看板 ================= -->
+    <section class="view" id="view-dashboard">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Experiments</p>
+          <h1>实验看板</h1>
+          <p class="hero-sub">全部数字来自仓库内可复现脚本的真实运行输出（72 题测试集 / 25 次扩展预算 / 离线确定性模拟）。</p>
+        </div>
+      </div>
+      <div id="dash-kpis" class="kpi-grid"></div>
+
+      <div class="dash-block">
+        <div class="block-head">
+          <h2>01 · 主对比与搜索效率</h2>
+          <p>A*/MCTS、GA 启发函数、规则 + 学习评估器与 LLM 引导的逐层对比。</p>
+        </div>
+        <div class="fig-grid two">
+          <figure class="fig-card" data-lightbox="/figures/fig_main.png">
+            <img src="/figures/fig_main.png" alt="主对比">
+            <figcaption><strong>图 1</strong> 十种推理方式的答案准确率与平均扩展节点数。</figcaption>
+          </figure>
+          <figure class="fig-card" data-lightbox="/figures/fig_byhop.png">
+            <img src="/figures/fig_byhop.png" alt="按跳数准确率">
+            <figcaption><strong>图 2</strong> 按跳数拆解：差距集中在 3–4 跳深层。</figcaption>
+          </figure>
+        </div>
+        <div class="table-card" id="table-main"></div>
+        <div class="fig-grid one">
+          <figure class="fig-card" data-lightbox="/figures/fig_ga.png">
+            <img src="/figures/fig_ga.png" alt="GA 优化">
+            <figcaption><strong>图 3</strong> 遗传算法优化启发函数：准确率、搜索代价与学到的权重。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="dash-block">
+        <div class="block-head">
+          <h2>02 · 大模型幻觉鲁棒性与护栏消融</h2>
+          <p>在动作合法性校验 / 路径打分中注入错误，比较无护栏与四种护栏机制的恢复能力。</p>
+        </div>
+        <div class="fig-grid one">
+          <figure class="fig-card" data-lightbox="/figures/fig_guard.png">
+            <img src="/figures/fig_guard.png" alt="LLM 护栏">
+            <figcaption><strong>图 4</strong> 不同护栏组合在 ε=0–0.4 下的准确率与搜索代价。</figcaption>
+          </figure>
+        </div>
+        <div class="table-card" id="table-guard"></div>
+      </div>
+
+      <div class="dash-block">
+        <div class="block-head">
+          <h2>03 · 小样本结构校准、特征校准与置信校准</h2>
+          <p>基模板 → 未见模板（实体不相交）迁移；支持样例逐级增加 k；置信校准在源域→目标域分布偏移下进行。</p>
+        </div>
+        <div class="fig-grid two">
+          <figure class="fig-card" data-lightbox="/figures/fig_fewshot.png">
+            <img src="/figures/fig_fewshot.png" alt="小样本校准">
+            <figcaption><strong>图 5</strong> 结构统计校准（准确率 / 扩展数）与特征分布校准（分类器 macro-F1）。</figcaption>
+          </figure>
+          <figure class="fig-card" data-lightbox="/figures/fig_calibration.png">
+            <img src="/figures/fig_calibration.png" alt="置信校准">
+            <figcaption><strong>图 6</strong> 可靠性曲线与 ECE / Brier / NLL 随校准样例数 k 的变化。</figcaption>
+          </figure>
+        </div>
+        <div class="two-col-tables">
+          <div class="table-card" id="table-fewshot"></div>
+          <div class="table-card" id="table-confidence"></div>
+        </div>
+      </div>
+
+      <div class="dash-block">
+        <div class="block-head">
+          <h2>04 · 对比式证据检索与幻觉校验</h2>
+          <p>从 2836 篇“干净事实 + 构造噪声”语料中逐步取证；margin 重排 + 相对阈值过滤；claim 级支持度打分头 + KG 核验 + 修正回路。</p>
+        </div>
+        <div class="fig-grid one">
+          <figure class="fig-card" data-lightbox="/figures/fig_rag.png">
+            <img src="/figures/fig_rag.png" alt="对比式 RAG">
+            <figcaption><strong>图 7</strong> δ 权衡、四种检索管线的证据质量与残余噪声构成。</figcaption>
+          </figure>
+        </div>
+        <div class="table-card" id="table-rag"></div>
+        <div class="fig-grid one">
+          <figure class="fig-card" data-lightbox="/figures/fig_factcheck.png">
+            <img src="/figures/fig_factcheck.png" alt="幻觉校验">
+            <figcaption><strong>图 8</strong> 幻觉检测、修正回路与不可答问题拒答。</figcaption>
+          </figure>
+        </div>
+        <div class="two-col-tables">
+          <div class="table-card" id="table-verifier"></div>
+          <div class="table-card" id="table-unanswerable"></div>
+        </div>
+      </div>
+
+      <div class="dash-block">
+        <div class="block-head">
+          <h2>05 · 端到端组合消融与效率</h2>
+          <p>组合压力场景：搜索引导 ε=0.2 + 生成 ε=0.2；逐层叠加护栏、对比 RAG 与校验修正。</p>
+        </div>
+        <div class="table-card" id="table-ablation"></div>
+        <div class="table-card" id="table-evidence-compare"></div>
+      </div>
+    </section>
+
+    <!-- ================= 框架与方法 ================= -->
+    <section class="view" id="view-framework">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">Framework &amp; Method</p>
+          <h1>一个贯穿性科学问题，四层闭环</h1>
+          <p class="hero-sub">低资源（少标注、有限算力）与噪声条件下，符号结构的可靠性与神经语义的泛化力如何耦合，使多跳推理既高效可溯源、又校准可信？</p>
+        </div>
+      </div>
+
+      <figure class="fig-card wide" data-lightbox="/figures/fig_framework.png">
+        <img src="/figures/fig_framework.png" alt="TRACE-KG 总体框架">
+        <figcaption><strong>图 0</strong> TRACE-KG 总体框架：结构引导的混合搜索、LLM 护栏、小样本校准、对比式证据增强与幻觉校验构成闭环。</figcaption>
+      </figure>
+
+      <div class="module-grid">
+        <article class="module-card blue">
+          <div class="module-num">①</div>
+          <h3>结构引导的混合搜索</h3>
+          <p>把多跳问答形式化为状态空间搜索：状态 <code>s = (e, d, V)</code>，动作 = 沿关系走一步。BFS / A* / MCTS 共用同一套状态与终止判定；启发函数 <code>h(n)</code> 由 5 个可迁移结构特征线性组合，权重由遗传算法在验证集上优化；规则专家 E1–E4、路径价值分类器与 LLM 语义引导共同排序。</p>
+          <div class="formula">f(n) = g(n) + h(n) ｜ h(n)=w₁·rem+w₂(1−type)+w₃(1−rel)+w₄·deg+w₅·depth</div>
+        </article>
+        <article class="module-card orange">
+          <div class="module-num">②</div>
+          <h3>LLM 护栏</h3>
+          <p>LLM 只做动作合法性校验与路径打分，不输出答案。四条护栏避免“判断错误被搜索放大”：首跳 / 答案类型节点不可硬否决；两次独立校验一致才否决；低置信否决降级为软惩罚；被否决分支进入隔离区，主搜索失败时回放。</p>
+          <div class="formula">硬否决 ⇔ 双检一致否决 ∧ 非受保护节点 ∧ conf ≥ θ；否则软惩罚</div>
+        </article>
+        <article class="module-card aqua">
+          <div class="module-num">③</div>
+          <h3>小样本校准</h3>
+          <p>结构统计 <code>rem / rel_prior</code> 以 <code>α = k/(k+λ)</code> 从支持样例向结构相似基模板先验收缩；节点特征均值/方差以 FDC 方式向基模板记忆库收缩后再做近端微调；置信度用带恒等先验的 Platt 校准，支持样例越少越保守、越多越贴近数据。</p>
+          <div class="formula">θ_cal = α·θ_support + (1−α)·θ_prior ｜ p_cal = σ(a·logit(p_raw)+b)，(a,b)→(1,0) 收缩</div>
+        </article>
+        <article class="module-card violet">
+          <div class="module-num">④</div>
+          <h3>对比式证据增强与幻觉校验</h3>
+          <p>把 KG 三元组口头化为事实句并注入四类噪声（主语替换 / 关系违规 / 跨主题拼接 / 否定）；对比式重排器用 margin 损失拉开正负文档，相对阈值 δ 过滤低分候选；claim 级支持度打分头与 KG 核验共同判定幻觉，沿链式一致性修复 claim，证据不足则拒答。</p>
+          <div class="formula">L = max(0, m − s(q,d⁺) + s(q,d⁻)) ｜ 保留 ⇔ s ≥ max(s) − δ</div>
+        </article>
+      </div>
+
+      <div class="panel roadmap-panel">
+        <div class="panel-head"><h2>五次课堂报告 → 统一研究主线</h2><span class="hint">不拼接五份报告，而是提炼为一条递进主线</span></div>
+        <div class="roadmap-grid">
+          <div class="roadmap-step"><span class="step-idx">01</span><h4>知识表示与推理</h4><p>产生式规则 + 知识图谱 + 知识增强：验证了表示方式同时决定推理的效率与正确性。</p><span class="map-tag blue">→ 结构层</span></div>
+          <div class="roadmap-step"><span class="step-idx">02</span><h4>确定性与不确定性推理</h4><p>归结推理、贝叶斯网络、D-S 证据理论：置信分级与软回退——单一证据源误报不应删掉真结论。</p><span class="map-tag orange">→ 护栏思想</span></div>
+          <div class="roadmap-step"><span class="step-idx">03</span><h4>KG 多跳推理智能体</h4><p>A*/MCTS + GA 启发 + LLM 引导 + 规则/学习混合；量化了 LLM 幻觉与小样本过拟合的代价。</p><span class="map-tag aqua">→ 搜索主干</span></div>
+          <div class="roadmap-step"><span class="step-idx">04</span><h4>小样本特征分布校准</h4><p>FDC / 原型自适应 / shot 自适应：先验收缩在少样本时降方差，样本增多后退回轻校准。</p><span class="map-tag aqua">→ 校准模块</span></div>
+          <div class="roadmap-step"><span class="step-idx">05</span><h4>低资源对比式 RAG</h4><p>对比编码、margin 重排、相对阈值过滤、claim 级事实校验与修正回路：抑制低资源/噪声下的幻觉。</p><span class="map-tag violet">→ 证据模块</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 系统说明 ================= -->
+    <section class="view" id="view-about">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">System &amp; Reproducibility</p>
+          <h1>系统实现与复现说明</h1>
+          <p class="hero-sub">FastAPI 后端 + 零依赖静态前端 + 全量离线可复现实验脚本。</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <h2>系统架构</h2>
+          <table class="data-table compact">
+            <tbody>
+              <tr><th>后端</th><td>Python 3.9+ / FastAPI / Uvicorn；核心算法仅依赖 NumPy</td></tr>
+              <tr><th>前端</th><td>原生 HTML / CSS / JavaScript（无构建、无外链 CDN，离线可用）</td></tr>
+              <tr><th>搜索引擎</th><td>A*/MCTS 状态空间搜索 + GA 启发 + 规则 + 逻辑回归 + LLM Mock/HTTP</td></tr>
+              <tr><th>证据检索</th><td>BM25 + hashed TF-IDF 召回 → 对比式重排 → 相对阈值过滤</td></tr>
+              <tr><th>事实校验</th><td>claim 级支持度打分头 + KG 精确核验 + 链式修正 / 拒答</td></tr>
+              <tr><th>可复现性</th><td>固定随机种子；全部实验可由 <code>scripts/run_all.sh</code> 一键重跑</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>API 端点</h2>
+          <table class="data-table compact">
+            <thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td><span class="method get">GET</span></td><td><code>/api/health</code></td><td>服务与流水线状态</td></tr>
+              <tr><td><span class="method post">POST</span></td><td><code>/api/reason</code></td><td>执行完整推理流水线</td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>/api/examples</code></td><td>预设演示问题</td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>/api/summary</code></td><td>全部实验汇总数据</td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>/api/figures</code></td><td>实验图表列表</td></tr>
+            </tbody>
+          </table>
+          <h3 class="sub-h">启动与复现</h3>
+          <pre class="code-block"># 1. 启动系统（项目根目录）
+pip install -r requirements.txt
+uvicorn server.app:app --host 127.0.0.1 --port 8000
+# 打开 http://127.0.0.1:8000
+
+# 2. 一键重跑全部实验与图表
+bash scripts/run_all.sh
+
+# 3. 可选：接入真实 LLM（否则使用离线 Mock）
+export LLM_BASE_URL=https://api.deepseek.com/v1
+export LLM_API_KEY=sk-xxx
+export LLM_MODEL=deepseek-chat</pre>
+        </div>
+        <div class="panel">
+          <h2>实验口径与诚实声明</h2>
+          <ul class="bullet-list">
+            <li><strong>离线 Mock LLM：</strong>主实验使用确定性语义模拟器（关系关键词匹配 + 类型链合理性）并可控注入幻觉，以保证每次运行的完全可复现；HTTP 适配器已实现，接入真实模型后其余流程不变。</li>
+            <li><strong>受控幻觉注入：</strong>生成端按 ε 注入主语/宾语/关系/否定四类错误；不可答问题以虚构起点构造；所有数字均为真实脚本输出，非人工填写。</li>
+            <li><strong>数据与图谱：</strong>自建人工智能学术知识图谱（372 实体 / 11 种关系 / 2116 三元组；200 篇论文、96 位作者、33 个机构等）与 120 道 2–4 跳问答；噪声语料 720 篇，均确定性生成。</li>
+            <li><strong>局限：</strong>图谱规模与问答模板仍属课程级缩比；实体级评估存在限制；真实 LLM 在开放域下的行为需要进一步验证。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>项目结构</h2>
+          <pre class="code-block">TRACE-KG/
+├── tracekg/            # 核心包：kg / qa / search / ga / heuristic /
+│                       #   guard / calibration / evidence / factcheck / pipeline
+├── experiments/        # 主对比、护栏、小样本、RAG、校验、消融、图表脚本
+├── data/               # KG 三元组、120 题问答、迁移评测集、证据语料
+├── results/            # 实验 JSON、图表 PNG、summary.json、artifacts.json
+├── server/             # FastAPI 服务
+├── web/                # 前端（HTML/CSS/JS）
+├── tests/              # 核心单元测试与一致性检查
+├── docs/               # DEMO 录制脚本与说明
+└── scripts/            # run_all.sh / run_server.sh</pre>
+          <p class="footnote">课程论文配套项目 · 吴启轩（202425220223）· 指导教师：王美华 副教授 · <a href="https://github.com/ClearViper3/TRACE-KG" target="_blank" rel="noopener">github.com/ClearViper3/TRACE-KG</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>TRACE-KG · 面向知识图谱多跳推理的可信混合搜索框架</div>
+    <div>课程项目 · 离线可复现 · <a href="https://github.com/ClearViper3/TRACE-KG" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="关闭">×</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
